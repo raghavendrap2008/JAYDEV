@@ -118,7 +118,7 @@ def nav():
     locs = (f'<div class="menu-col span-3"><p class="t-label">United States: New York area</p>{"".join(link(x["place"]) for x in L)}</div>'
             f'<div class="menu-col span-3"><p class="t-label">United States: states</p>{"".join(link(n) for n in usa[:7])}</div>'
             f'<div class="menu-col span-3"><p class="t-label">United States: more states</p>{"".join(link(n) for n in usa[7:13])}<a href="areas.html#states">All 50 states</a></div>'
-            f'<div class="menu-col span-3"><p class="t-label">Other countries</p>{"".join(f"<a href=\"areas.html#countries\">{e(c)}</a>" for c in COUNTRIES[1:7])}<a href="areas.html#countries">All countries</a></div>')
+            f'<div class="menu-col span-3"><p class="t-label">Countries</p>{"".join(f"<a href=\"{COUNTRY_SLUG[c]}.html\">{e(c)}</a>" for c in COUNTRIES[:7])}<a href="areas.html#countries">All countries</a></div>')
     return f'''<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -379,7 +379,7 @@ def not_found():
         second='<a class="btn btn--secondary" href="index.html">Go to the home page</a>') + closing()
 
 # ---------- areas ----------
-from locations import L, COUNTRIES, STATES, STATE_ORDER
+from locations import L, COUNTRIES, STATES, STATE_ORDER, COUNTRY_PAGES, SUB_PAGES, COUNTRY_SLUG
 def area_tile(x):
     return (f'<a class="tile tile--portrait span-3" href="{x["slug"]}.html">'
             f'<div class="tile__media">{img(x["img"], "")}</div>'
@@ -388,7 +388,8 @@ def area_tile(x):
 def location(x):
     place, short = x['place'], x.get('short', x['place'])
     title = f'Psychic in {place}, {x["region"]}: {NAME}' if place != x['region'] else f'Psychic in {place}: {NAME}'
-    desc = f'Psychic readings, healing and protection for people in {short}, by WhatsApp video, phone or in person in Brooklyn with {NAME}.'
+    how = 'by WhatsApp video or phone' if x.get('abroad') else 'by WhatsApp video, phone or in person in Brooklyn'
+    desc = f'Psychic readings, healing and protection for people in {short}, {how}, with {NAME}.'
     url = f'/{x["slug"]}.html'
     qs = x['faq'] + [('Is everything private?', f'Yes. What you share stays between you and {NAME}.'),
                      ('Are results guaranteed?', 'No. Master Sai gives guidance and spiritual remedies, and results vary from person to person.')]
@@ -401,21 +402,36 @@ def location(x):
           faq_ld(qs)]
     hoods = ''.join(f'<li><span class="rows__name">{e(a)}</span></li>' for a in x['areas'].replace(' and ', ', ').split(', '))
     pic = img(x['img'], x['alt'], lazy=False)
-    lead = f'Readings, healing and protection for people in {e(short)}: by WhatsApp video, by phone, or in person in Brooklyn.'
-    return head(title, desc, url, og=x['img'], ld=ld, noindex=x.get('noindex', False)) + hero(f'Psychic and spiritual healer for {e(short)}', lead, pic, f'Serving {place}, {x["region"]}' if place != x['region'] else f'Serving {place}', msg=msg, float_card=False) + f'''
+    lead = (f'Readings, healing and protection for people in {e(short)}, by WhatsApp video or phone, booked in your local time.' if x.get('abroad')
+            else f'Readings, healing and protection for people in {e(short)}: by WhatsApp video, by phone, or in person in Brooklyn.')
+    sv = lambda xs: ', '.join(f'<a href="{p["slug"]}.html">{e(p["short"].lower())}</a>' for p in xs)
+    why = (f'<p>{NAME} is known for {sv(POPULAR[:3])} and {sv(POPULAR[3:4])}, and these are what people in {e(short)} ask him for most. '
+           f'He also helps with {sv(POPULAR[4:7])} and {sv(POPULAR[7:8])}.</p>')
+    subs = ''
+    if x.get('subs'):
+        label, items = x['subs']
+        subs = f'''
+<section class="section ground-surface" id="regions" aria-labelledby="regions-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="regions-h">{e(label)} in {e(short)}</h2></div>
+    <ul class="state-list">{''.join(f'<li><a href="{sl}.html">{e(n)}</a></li>' for n, sl in items)}</ul>
+  </div>
+</section>
+'''
+    return head(title, desc, url, og=x['img'], ld=ld, noindex=x.get('noindex', False)) + hero(f'Psychic and spiritual healer for {e(short)}', lead, pic, f'Serving {place}, {x["region"]}' if place != x['region'] else f'Serving {short}', msg=msg, float_card=False) + f'''
 
 <section class="section" id="help" style="--hm: 2" aria-labelledby="help-h">
   <div class="wrap">
-    <div class="section-head"><h2 id="help-h">Readings for {e(short)}</h2></div>
+    <div class="section-head"><h2 id="help-h">Why people in {e(short)} choose {NAME}</h2></div>
     <div class="grid grid--top">
-      <div class="span-6 prose">{''.join(f"<p>{e(p)}</p>" for p in x["body"])}
+      <div class="span-6 prose">{why}{''.join(f"<p>{e(p)}</p>" for p in x["body"])}
         <p class="t-small muted">For spiritual guidance and personal insight. Results vary and nothing is guaranteed.</p></div>
       <div class="span-6 start-7 signs"><h3>People write from</h3><ul class="rows">{hoods}</ul></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="related" aria-labelledby="rel-h">
+''' + subs + f'''<section class="section" id="related" aria-labelledby="rel-h">
   <div class="wrap">
     <div class="section-head section-head--split"><div><h2 id="rel-h">Most asked in {e(short)}</h2></div><a class="link" href="index.html#services">See all 28 services</a></div>
     <div class="grid tiles">{''.join(tile(s, line='') for s in POPULAR[:4])}</div>
@@ -433,7 +449,7 @@ def location(x):
 def areas():
     slug = {x['place']: x['slug'] for x in L + STATES}
     states = ''.join(f'<li><a href="{slug[n]}.html">{e(n)}</a></li>' for n in STATE_ORDER)
-    countries = ''.join(f'<li><span>{e(c)}</span></li>' for c in COUNTRIES)
+    countries = ''.join(f'<li><a href="{COUNTRY_SLUG[c] + ".html" if c in COUNTRY_SLUG else "#states"}">{e(c)}</a></li>' for c in COUNTRIES)
     return head(f'Locations: {NAME}, psychic in Brooklyn and online', f'{NAME} reads for people in Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
         'Psychic readings across New York and worldwide',
         f'{NAME} works from Brooklyn. People nearby can meet him in person; everyone else talks to him by WhatsApp video or phone.',
@@ -471,7 +487,7 @@ write('index.html', home())
 for s in S: write(f'{s["slug"]}.html', service(s))
 write('prayers.html', prayers())
 write('404.html', not_found())
-for x in L + STATES: write(f'{x["slug"]}.html', location(x))
+for x in L + STATES + COUNTRY_PAGES + SUB_PAGES: write(f'{x["slug"]}.html', location(x))
 write('areas.html', areas())
 urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html', '/areas.html'] + [f'/{x["slug"]}.html' for x in L]
 today = datetime.date.today().isoformat()

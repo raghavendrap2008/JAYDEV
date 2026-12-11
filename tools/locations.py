@@ -141,3 +141,142 @@ for i, (n, c, z) in enumerate(_STATES):
 STATE_ORDER = [x['place'] for x in STATES]
 STATE_ORDER.insert(STATE_ORDER.index('Virginia'), 'New Jersey')
 assert len(STATE_ORDER) == 50
+
+# ---------- countries, and the states or provinces of the larger ones ----------
+# shortcut: like the US states, these pages share one template, so they are noindex.
+_T = {  # time against New York, said once per country (or province)
+ 'Canada': 'Most of Canada is on New York time or up to three hours behind it, and the Atlantic provinces are an hour ahead.',
+ 'United Kingdom': 'The UK is five hours ahead of New York for most of the year.',
+ 'India': 'India is nine and a half or ten and a half hours ahead of New York, depending on the season, so a New York evening is your next morning.',
+ 'Australia': 'Australia is 12 to 16 hours ahead of New York, depending on the state and the season, so a New York evening is your next morning.',
+ 'United Arab Emirates': 'The UAE is eight or nine hours ahead of New York, depending on the season.',
+ 'Trinidad and Tobago': 'Trinidad and Tobago is on New York time in summer and an hour ahead in winter.',
+ 'Guyana': 'Guyana is on New York time in summer and an hour ahead in winter.',
+ 'Jamaica': 'Jamaica is on New York time in winter and an hour behind in summer.',
+ 'South Africa': 'South Africa is six or seven hours ahead of New York, depending on the season.',
+ 'Singapore': 'Singapore is twelve or thirteen hours ahead of New York, so a New York evening is your next morning.',
+ 'New Zealand': 'New Zealand is 16 to 18 hours ahead of New York, so a New York afternoon is your next morning.',
+ 'Ireland': 'Ireland is five hours ahead of New York for most of the year.',
+ 'Germany': 'Germany is six hours ahead of New York for most of the year.',
+ 'Fiji': 'Fiji is sixteen or seventeen hours ahead of New York, so a New York afternoon is your next morning.',
+ 'Kenya': 'Kenya is seven or eight hours ahead of New York, depending on the season.',
+ 'Saudi Arabia': 'Saudi Arabia is seven or eight hours ahead of New York, depending on the season.',
+ 'Qatar': 'Qatar is seven or eight hours ahead of New York, depending on the season.',
+ 'Malaysia': 'Malaysia is twelve or thirteen hours ahead of New York, so a New York evening is your next morning.',
+ 'Mauritius': 'Mauritius is eight or nine hours ahead of New York, depending on the season.',
+}
+_CITIES = {
+ 'Canada': 'Toronto, Brampton, Mississauga, Vancouver, Surrey, Montreal and Calgary',
+ 'United Kingdom': 'London, Birmingham, Leicester, Manchester, Leeds and Glasgow',
+ 'India': 'Delhi, Mumbai, Hyderabad, Bengaluru, Chennai, Kolkata and Ahmedabad',
+ 'Australia': 'Sydney, Melbourne, Brisbane, Perth and Adelaide',
+ 'United Arab Emirates': 'Dubai, Abu Dhabi, Sharjah and Ajman',
+ 'Trinidad and Tobago': 'Port of Spain, San Fernando, Chaguanas and Arima',
+ 'Guyana': 'Georgetown, Linden, New Amsterdam and Anna Regina',
+ 'Jamaica': 'Kingston, Montego Bay, Spanish Town and Portmore',
+ 'South Africa': 'Johannesburg, Durban, Cape Town and Pretoria',
+ 'Singapore': 'Little India, Tampines, Jurong, Woodlands and Serangoon',
+ 'New Zealand': 'Auckland, Wellington, Christchurch and Hamilton',
+ 'Ireland': 'Dublin, Cork, Limerick and Galway',
+ 'Germany': 'Berlin, Frankfurt, Munich, Hamburg and Cologne',
+ 'Fiji': 'Suva, Nadi, Lautoka and Labasa',
+ 'Kenya': 'Nairobi, Mombasa, Kisumu and Nakuru',
+ 'Saudi Arabia': 'Riyadh, Jeddah, Dammam and Mecca',
+ 'Qatar': 'Doha, Al Rayyan and Al Wakrah',
+ 'Malaysia': 'Kuala Lumpur, Penang, Johor Bahru and Ipoh',
+ 'Mauritius': 'Port Louis, Curepipe, Quatre Bornes and Vacoas',
+}
+_SUBS = {  # country: (what they are called, [(name, cities, own time line or None)]), most people first
+ 'Canada': ('Provinces', [
+   ('Ontario', 'Toronto, Ottawa, Mississauga, Brampton and Hamilton', 'Ontario is on New York time, so booking is simple.'),
+   ('Quebec', 'Montreal, Quebec City, Laval and Gatineau', 'Quebec is on New York time, so booking is simple.'),
+   ('British Columbia', 'Vancouver, Surrey, Burnaby, Victoria and Kelowna', 'British Columbia is three hours behind New York. Sessions are booked in your local time.'),
+   ('Alberta', 'Calgary, Edmonton, Red Deer and Lethbridge', 'Alberta is two hours behind New York. Sessions are booked in your local time.'),
+   ('Manitoba', 'Winnipeg, Brandon and Steinbach', 'Manitoba is one hour behind New York. Just give your local time when you book.'),
+   ('Saskatchewan', 'Saskatoon, Regina and Prince Albert', 'Saskatchewan is one or two hours behind New York, as it does not change its clocks.'),
+   ('Nova Scotia', 'Halifax, Sydney and Truro', 'Nova Scotia is one hour ahead of New York.'),
+   ('New Brunswick', 'Moncton, Saint John and Fredericton', 'New Brunswick is one hour ahead of New York.'),
+   ('Newfoundland and Labrador', "St. John's, Mount Pearl and Corner Brook", 'Newfoundland is an hour and a half ahead of New York.'),
+   ('Prince Edward Island', 'Charlottetown and Summerside', 'Prince Edward Island is one hour ahead of New York.')]),
+ 'United Kingdom': ('Nations', [
+   ('England', 'London, Birmingham, Leicester, Manchester and Leeds', None),
+   ('Scotland', 'Glasgow, Edinburgh, Aberdeen and Dundee', None),
+   ('Wales', 'Cardiff, Swansea and Newport', None),
+   ('Northern Ireland', 'Belfast, Derry and Lisburn', None)]),
+ 'India': ('States', [
+   ('Uttar Pradesh', 'Lucknow, Kanpur, Varanasi, Agra and Noida', None),
+   ('Maharashtra', 'Mumbai, Pune, Nagpur, Nashik and Thane', None),
+   ('Bihar', 'Patna, Gaya, Bhagalpur and Muzaffarpur', None),
+   ('West Bengal', 'Kolkata, Howrah, Durgapur and Siliguri', None),
+   ('Madhya Pradesh', 'Indore, Bhopal, Jabalpur and Gwalior', None),
+   ('Tamil Nadu', 'Chennai, Coimbatore, Madurai, Tiruchirappalli and Salem', None),
+   ('Rajasthan', 'Jaipur, Jodhpur, Udaipur, Kota and Ajmer', None),
+   ('Karnataka', 'Bengaluru, Mysuru, Mangaluru, Hubballi and Belagavi', None),
+   ('Gujarat', 'Ahmedabad, Surat, Vadodara and Rajkot', None),
+   ('Andhra Pradesh', 'Visakhapatnam, Vijayawada, Guntur, Tirupati and Nellore', None),
+   ('Odisha', 'Bhubaneswar, Cuttack, Rourkela and Puri', None),
+   ('Telangana', 'Hyderabad, Warangal, Karimnagar and Nizamabad', None),
+   ('Kerala', 'Thiruvananthapuram, Kochi, Kozhikode and Thrissur', None),
+   ('Jharkhand', 'Ranchi, Jamshedpur, Dhanbad and Bokaro', None),
+   ('Assam', 'Guwahati, Silchar, Dibrugarh and Jorhat', None),
+   ('Punjab', 'Ludhiana, Amritsar, Jalandhar, Patiala and Mohali', None),
+   ('Chhattisgarh', 'Raipur, Bhilai, Bilaspur and Korba', None),
+   ('Haryana', 'Gurugram, Faridabad, Panipat, Ambala and Karnal', None),
+   ('Delhi', 'New Delhi, Dwarka, Rohini and Saket', None),
+   ('Uttarakhand', 'Dehradun, Haridwar, Rishikesh and Haldwani', None),
+   ('Himachal Pradesh', 'Shimla, Dharamshala, Mandi and Solan', None),
+   ('Tripura', 'Agartala, Udaipur and Dharmanagar', None),
+   ('Meghalaya', 'Shillong, Tura and Jowai', None),
+   ('Manipur', 'Imphal, Thoubal and Bishnupur', None),
+   ('Nagaland', 'Kohima, Dimapur and Mokokchung', None),
+   ('Goa', 'Panaji, Margao, Vasco da Gama and Mapusa', None),
+   ('Arunachal Pradesh', 'Itanagar, Naharlagun and Pasighat', None),
+   ('Mizoram', 'Aizawl, Lunglei and Champhai', None),
+   ('Sikkim', 'Gangtok, Namchi and Mangan', None)]),
+ 'Australia': ('States and territories', [
+   ('New South Wales', 'Sydney, Parramatta, Newcastle and Wollongong', None),
+   ('Victoria', 'Melbourne, Geelong, Ballarat and Bendigo', None),
+   ('Queensland', 'Brisbane, Gold Coast, Cairns and Townsville', None),
+   ('Western Australia', 'Perth, Mandurah and Bunbury', None),
+   ('South Australia', 'Adelaide and Mount Gambier', None),
+   ('Tasmania', 'Hobart and Launceston', None),
+   ('Australian Capital Territory', 'Canberra', None),
+   ('Northern Territory', 'Darwin and Alice Springs', None)]),
+ 'United Arab Emirates': ('Emirates', [
+   ('Dubai', 'Deira, Bur Dubai, Jumeirah and Dubai Marina', None),
+   ('Abu Dhabi', 'Abu Dhabi city, Al Ain and Khalifa City', None),
+   ('Sharjah', 'Al Nahda, Al Majaz and Al Qasimia', None),
+   ('Ajman', 'Ajman city, Al Nuaimiya and Al Rashidiya', None),
+   ('Ras Al Khaimah', 'Ras Al Khaimah city, Al Nakheel and Al Hamra', None),
+   ('Fujairah', 'Fujairah city, Dibba and Kalba', None),
+   ('Umm Al Quwain', 'Umm Al Quwain city and Al Salamah', None)]),
+}
+_slug = lambda n: 'psychic-in-' + n.lower().replace("'", '').replace(' ', '-')
+
+def _page(name, region, kind, cities, time, i, subs=None):
+    pic, alt = _PICS[i % len(_PICS)]
+    where = name if name == region else f'{name}, {region}'
+    return dict(slug=_slug(name), place=name, region=region, kind=kind, short=('the ' + name) if name in ('United States', 'United Kingdom', 'United Arab Emirates') else name, img=pic, alt=alt, areas=cities,
+                noindex=True, subs=subs, abroad=True,
+                body=[_OPEN[i % 3].format(s=name, c=cities), _MID[i % 3] + ' ' + time],
+                faq=[(f'Can I have a reading from {name}?', f'Yes. WhatsApp video and phone readings work anywhere in {where}. WhatsApp calls are free over wifi, so distance costs you nothing.'),
+                     (f'What time are readings in {name}?', time)])
+
+COUNTRY_PAGES, SUB_PAGES = [], []
+for i, c in enumerate(COUNTRIES[1:]):
+    label, subs = _SUBS.get(c, (None, []))
+    COUNTRY_PAGES.append(_page(c, c, 'Country', _CITIES[c], _T[c], i, subs=(label, [(n, _slug(n)) for n, _, _ in subs]) if subs else None))
+    for j, (n, cities, t) in enumerate(subs):
+        SUB_PAGES.append(_page(n, c, 'State', cities, t or _T[c], i + j + 1))
+COUNTRY_SLUG = {x['place']: x['slug'] for x in COUNTRY_PAGES}
+_all = [x['slug'] for x in L + STATES + COUNTRY_PAGES + SUB_PAGES]
+assert len(_all) == len(set(_all)), 'duplicate location slug'
+
+# the United States leads every country list: its page lists the New York area first, then all 50 states
+_usa = _page('United States', 'United States', 'Country', 'New York City, Los Angeles, Houston, Chicago, Miami and Atlanta',
+             'Readings are booked in your local time, from Hawaii to Maine.', 0)
+_usa.update(slug='psychic-in-usa', abroad=False, subs=('States', [(n, ({x['place']: x['slug'] for x in L + STATES})[n]) for n in STATE_ORDER]),
+            faq=[('Can I have a reading from anywhere in the USA?', 'Yes. WhatsApp video and phone readings work in every state, and people near New York can meet him in Brooklyn.'),
+                 ('What time are readings?', 'Readings are booked in your local time, from Hawaii to Maine.')])
+COUNTRY_PAGES.insert(0, _usa)
+COUNTRY_SLUG['United States'] = 'psychic-in-usa'
