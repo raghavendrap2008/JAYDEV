@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '6'               # bump to refresh cached css/js
+V = '7'               # bump to refresh cached css/js
 CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -122,6 +122,7 @@ def nav():
         <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
       </div>
       <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
+      <div class="nav__item"><a class="nav__link" href="areas.html">Areas</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#faq">Questions</a></div>
     </nav>
@@ -155,7 +156,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
           <p class="footer__lede">Psychic, astrologer and spiritual healer in Brooklyn, New York.</p>
         </div>
         <div class="span-3 start-6 footer__col"><h3>Most asked</h3><ul>{pop}</ul></div>
-        <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="areas.html">Areas served</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
         <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li><li><span>{AREA}</span></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -365,6 +366,85 @@ def not_found():
         img('meditation.jpg', 'A figure of soft light sitting in meditation', lazy=False), 'Page not found', float_card=False,
         second='<a class="btn btn--secondary" href="index.html">Go to the home page</a>') + closing()
 
+# ---------- areas ----------
+from locations import L, ELSEWHERE, STATES, STATE_ORDER
+def area_tile(x):
+    return (f'<a class="tile tile--portrait span-3" href="{x["slug"]}.html">'
+            f'<div class="tile__media">{img(x["img"], "")}</div>'
+            f'<div class="tile__head"><h3>{e(x["place"])}</h3></div></a>')
+
+def location(x):
+    place, short = x['place'], x.get('short', x['place'])
+    title = f'Psychic in {place}, {x["region"]}: {NAME}' if place != x['region'] else f'Psychic in {place}: {NAME}'
+    desc = f'Psychic readings, healing and protection for people in {short}, by WhatsApp video, phone or in person in Brooklyn with {NAME}.'
+    url = f'/{x["slug"]}.html'
+    qs = x['faq'] + [('Is everything private?', f'Yes. What you share stays between you and {NAME}.'),
+                     ('Are results guaranteed?', 'No. Master Sai gives guidance and spiritual remedies, and results vary from person to person.')]
+    msg = f'Hello {NAME}, I am in {short} and would like to book a reading.'
+    ld = [{**BIZ, "areaServed": {"@type": x['kind'], "name": f'{place}, {x["region"]}' if place != x['region'] else place}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": f"Psychic {NAME}", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Areas served", "item": SITE + "/areas.html"},
+              {"@type": "ListItem", "position": 3, "name": f'Psychic in {place}', "item": SITE + url}]},
+          faq_ld(qs)]
+    hoods = ''.join(f'<li><span class="rows__name">{e(a)}</span></li>' for a in x['areas'].replace(' and ', ', ').split(', '))
+    pic = img(x['img'], x['alt'], lazy=False)
+    lead = f'Readings, healing and protection for people in {e(short)}: by WhatsApp video, by phone, or in person in Brooklyn.'
+    return head(title, desc, url, og=x['img'], ld=ld, noindex=x.get('noindex', False)) + hero(f'Psychic and spiritual healer for {e(short)}', lead, pic, f'Serving {place}, {x["region"]}' if place != x['region'] else f'Serving {place}', msg=msg, float_card=False) + f'''
+
+<section class="section" id="help" style="--hm: 2" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="help-h">Readings for {e(short)}</h2></div>
+    <div class="grid grid--top">
+      <div class="span-6 prose">{''.join(f"<p>{e(p)}</p>" for p in x["body"])}
+        <p class="t-small muted">For spiritual guidance and personal insight. Results vary and nothing is guaranteed.</p></div>
+      <div class="span-6 start-7 signs"><h3>People write from</h3><ul class="rows">{hoods}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="related" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="section-head section-head--split"><div><h2 id="rel-h">Most asked in {e(short)}</h2></div><a class="link" href="index.html#services">See all 28 services</a></div>
+    <div class="grid tiles">{''.join(tile(s, line='') for s in POPULAR[:4])}</div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-h">Questions from {e(short)}</h2></div>
+    {faq_cols(qs)}
+  </div>
+</section>
+''' + closing(h2=f'Book a reading from {e(short)}', msg=msg)
+
+def areas():
+    slug = {x['place']: x['slug'] for x in L + STATES}
+    states = ''.join(f'<li><a href="{slug[n]}.html">{e(n)}</a></li>' for n in STATE_ORDER)
+    others = ''.join(f'<div class="span-6 stack-2"><h3>{e(a)}</h3><p class="muted">{e(b)}</p></div>' for a, b in ELSEWHERE)
+    return head(f'Areas served: {NAME}, psychic in Brooklyn and online', f'{NAME} reads for people in Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
+        'Psychic readings across New York and worldwide',
+        f'{NAME} works from Brooklyn. People nearby can meet him in person; everyone else talks to him by WhatsApp video or phone.',
+        img('healing.jpg', 'A figure of soft light sitting in prayer', lazy=False), 'Brooklyn, New York and online', float_card=False) + f'''
+
+<section class="section" id="nyc" style="--hm: 2" aria-labelledby="nyc-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="nyc-h">New York City and nearby</h2></div>
+    <div class="grid tiles">{''.join(area_tile(x) for x in L)}</div>
+  </div>
+</section>
+
+<section class="section" id="states" aria-labelledby="states-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="states-h">All 50 states</h2>
+      <p class="t-lead muted">Readings by WhatsApp video or phone, most asked first.</p></div>
+    <ul class="state-list">{states}</ul>
+    <div class="grid grid--top" style="margin-top: 24px">{others}</div>
+  </div>
+</section>
+
+''' + closing()
+
 def write(path, s):
     with open(os.path.join(ROOT, path), 'w') as f: f.write(s)
 
@@ -372,7 +452,9 @@ write('index.html', home())
 for s in S: write(f'{s["slug"]}.html', service(s))
 write('prayers.html', prayers())
 write('404.html', not_found())
-urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html']
+for x in L + STATES: write(f'{x["slug"]}.html', location(x))
+write('areas.html', areas())
+urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html', '/areas.html'] + [f'/{x["slug"]}.html' for x in L]
 today = datetime.date.today().isoformat()
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
