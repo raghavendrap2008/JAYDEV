@@ -124,7 +124,8 @@ def nav():
         <a class="nav__link" href="index.html#services">Services {CHEV}</a>
         <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="areas.html#countries">Countries</a></div>
+      <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
+      <div class="nav__item nav__item--m"><a class="nav__link" href="areas.html#countries">Countries</a></div>
       <div class="nav__item nav__item--m"><a class="nav__link" href="#contact">Booking</a></div>
       <div class="nav__item"><a class="nav__link" href="areas.html">Locations</a></div>
     </nav>
