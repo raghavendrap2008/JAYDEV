@@ -54,8 +54,10 @@ L = [
            ('Is the time zone the same?', 'Yes. New Jersey and New York are on the same time, so booking is simple.')]),
 ]
 
-ELSEWHERE = [('Canada and the UK', 'Toronto, Vancouver, London and beyond. He agrees a time that suits both clocks.'),
-             ('India and worldwide', 'Wherever you are, a WhatsApp video call brings you the same reading as in Brooklyn.')]
+# countries named on the Locations page, most asked first; online readings only
+COUNTRIES = ['United States', 'Canada', 'United Kingdom', 'India', 'Australia', 'United Arab Emirates',
+             'Trinidad and Tobago', 'Guyana', 'Jamaica', 'South Africa', 'Singapore', 'New Zealand',
+             'Ireland', 'Germany', 'Fiji', 'Kenya', 'Saudi Arabia', 'Qatar', 'Malaysia', 'Mauritius']
 
 # All 50 states, most people first (by population; New York and New Jersey have their own lines above).
 # name, well-known cities, time zone. shortcut: state pages share one template, so they are noindex (as on psychicvasu.com).

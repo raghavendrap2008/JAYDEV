@@ -88,3 +88,6 @@
 @media (max-width: 600px) { .state-list { columns: 2; } }
 /* the kit stretches an odd last tile across the row on phones; keep it short */
 @media (max-width: 639px) { #nyc .tile:last-child .tile__media { --tile-ratio: 16 / 9; } }
+.country-list span { display: flex; align-items: center; min-height: 44px; }
+/* small laptops: the logo is Home and the red button is Booking, so drop those two and the phone */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__item--m, .nav__tel { display: none; } }

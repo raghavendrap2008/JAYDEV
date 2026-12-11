@@ -117,17 +117,19 @@ def nav():
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="index.html">{MARK}{NAME}</a>
     <nav class="nav__links" aria-label="Main">
+      <div class="nav__item nav__item--m"><a class="nav__link" href="index.html">Home</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#help">Popular services</a></div>
       <div class="nav__item">
         <a class="nav__link" href="index.html#services">Services {CHEV}</a>
         <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
-      <div class="nav__item"><a class="nav__link" href="areas.html">Areas</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="areas.html#countries">Countries</a></div>
+      <div class="nav__item nav__item--m"><a class="nav__link" href="#contact">Booking</a></div>
+      <div class="nav__item"><a class="nav__link" href="areas.html">Locations</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="tel:{TEL}">{PHONE}</a>
+      <a class="nav__link nav__tel" href="tel:{TEL}">{PHONE}</a>
       {main_btn(wa(HELLO), arrow=False)}
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -156,7 +158,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
           <p class="footer__lede">Psychic, astrologer and spiritual healer in Brooklyn, New York.</p>
         </div>
         <div class="span-3 start-6 footer__col"><h3>Most asked</h3><ul>{pop}</ul></div>
-        <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="areas.html">Areas served</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="areas.html">Locations</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
         <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li><li><span>{AREA}</span></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -367,7 +369,7 @@ def not_found():
         second='<a class="btn btn--secondary" href="index.html">Go to the home page</a>') + closing()
 
 # ---------- areas ----------
-from locations import L, ELSEWHERE, STATES, STATE_ORDER
+from locations import L, COUNTRIES, STATES, STATE_ORDER
 def area_tile(x):
     return (f'<a class="tile tile--portrait span-3" href="{x["slug"]}.html">'
             f'<div class="tile__media">{img(x["img"], "")}</div>'
@@ -384,7 +386,7 @@ def location(x):
     ld = [{**BIZ, "areaServed": {"@type": x['kind'], "name": f'{place}, {x["region"]}' if place != x['region'] else place}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": f"Psychic {NAME}", "item": SITE + "/"},
-              {"@type": "ListItem", "position": 2, "name": "Areas served", "item": SITE + "/areas.html"},
+              {"@type": "ListItem", "position": 2, "name": "Locations", "item": SITE + "/areas.html"},
               {"@type": "ListItem", "position": 3, "name": f'Psychic in {place}', "item": SITE + url}]},
           faq_ld(qs)]
     hoods = ''.join(f'<li><span class="rows__name">{e(a)}</span></li>' for a in x['areas'].replace(' and ', ', ').split(', '))
@@ -421,8 +423,8 @@ def location(x):
 def areas():
     slug = {x['place']: x['slug'] for x in L + STATES}
     states = ''.join(f'<li><a href="{slug[n]}.html">{e(n)}</a></li>' for n in STATE_ORDER)
-    others = ''.join(f'<div class="span-6 stack-2"><h3>{e(a)}</h3><p class="muted">{e(b)}</p></div>' for a, b in ELSEWHERE)
-    return head(f'Areas served: {NAME}, psychic in Brooklyn and online', f'{NAME} reads for people in Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
+    countries = ''.join(f'<li><span>{e(c)}</span></li>' for c in COUNTRIES)
+    return head(f'Locations: {NAME}, psychic in Brooklyn and online', f'{NAME} reads for people in Brooklyn, Queens, Manhattan, the Bronx, Staten Island, Long Island and New Jersey, and worldwide by WhatsApp video.', '/areas.html') + hero(
         'Psychic readings across New York and worldwide',
         f'{NAME} works from Brooklyn. People nearby can meet him in person; everyone else talks to him by WhatsApp video or phone.',
         img('healing.jpg', 'A figure of soft light sitting in prayer', lazy=False), 'Brooklyn, New York and online', float_card=False) + f'''
@@ -439,7 +441,14 @@ def areas():
     <div class="section-head"><h2 id="states-h">All 50 states</h2>
       <p class="t-lead muted">Readings by WhatsApp video or phone, most asked first.</p></div>
     <ul class="state-list">{states}</ul>
-    <div class="grid grid--top" style="margin-top: 24px">{others}</div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="countries" aria-labelledby="countries-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="countries-h">Countries served</h2>
+      <p class="t-lead muted">Outside the USA, readings are by WhatsApp video or phone, booked in your local time.</p></div>
+    <ul class="state-list country-list">{countries}</ul>
   </div>
 </section>
 
