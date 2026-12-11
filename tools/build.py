@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '7'               # bump to refresh cached css/js
+V = '8'               # bump to refresh cached css/js
 CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -284,9 +284,9 @@ def home():
   </div>
 </section>
 
-<section class="section statement" id="about" data-moment="word-highlight" aria-label="About {NAME}">
+<section class="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
   <div class="wrap">
-    <p class="t-label">About {NAME}</p>
+    <h2 id="about-h" class="about-h">About {NAME}</h2>
     <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
     <dl class="about-facts">
       <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>

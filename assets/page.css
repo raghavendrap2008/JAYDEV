@@ -95,3 +95,5 @@
 @media (min-width: 1024px) and (max-width: 1279px) { .nav__item--m { display: none; } }
 .prose p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose p a:hover { color: var(--p-accent); }
+#about .about-h { margin-bottom: var(--s-5, 24px); font-size: clamp(40px, 5.2vw, 72px); line-height: 1.02; }
+#about .about-h + .mo-wh__text { margin-top: 0; }
