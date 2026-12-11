@@ -112,6 +112,13 @@ def nav():
     cols = ''.join(f'<div class="menu-col span-3"><p class="t-label">{e(g)}</p>'
                    + ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k) + '</div>'
                    for k, g in GROUPS)
+    slug = {x['place']: x['slug'] for x in L + STATES}
+    link = lambda n: f'<a href="{slug[n]}.html">{e(n)}</a>'
+    usa = [n for n in STATE_ORDER if n != 'New Jersey']
+    locs = (f'<div class="menu-col span-3"><p class="t-label">United States: New York area</p>{"".join(link(x["place"]) for x in L)}</div>'
+            f'<div class="menu-col span-3"><p class="t-label">United States: states</p>{"".join(link(n) for n in usa[:7])}</div>'
+            f'<div class="menu-col span-3"><p class="t-label">United States: more states</p>{"".join(link(n) for n in usa[7:13])}<a href="areas.html#states">All 50 states</a></div>'
+            f'<div class="menu-col span-3"><p class="t-label">Other countries</p>{"".join(f"<a href=\"areas.html#countries\">{e(c)}</a>" for c in COUNTRIES[1:7])}<a href="areas.html#countries">All countries</a></div>')
     return f'''<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -125,9 +132,11 @@ def nav():
         <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
       </div>
       <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
-      <div class="nav__item nav__item--m"><a class="nav__link" href="areas.html#countries">Countries</a></div>
       <div class="nav__item nav__item--m"><a class="nav__link" href="#contact">Booking</a></div>
-      <div class="nav__item"><a class="nav__link" href="areas.html">Locations</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="areas.html">Locations {CHEV}</a>
+        <div class="nav__menu"><div class="wrap grid">{locs}</div></div>
+      </div>
     </nav>
     <div class="nav__actions">
       <a class="nav__link nav__tel" href="tel:{TEL}">{PHONE}</a>
