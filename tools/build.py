@@ -1,0 +1,379 @@
+# Builds every page of the Master Sai site from tools/content.py.  Run: python3 tools/build.py
+# Design system: the taste kit in /kit (system.css, motion, layout, moments), page CSS in assets/page.css.
+# deal: hero split, nav-mega, close-type, footer-columns, buttons arrow, rhythm dark-band (prayers),
+#       palette: the client's ivory and deep red, type instrument-serif, moments photo-chapters + word-highlight
+import html, json, os, sys, datetime
+from urllib.parse import quote
+from PIL import Image
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from content import *
+
+e = html.escape
+V = '6'               # bump to refresh cached css/js
+CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
+SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
+
+def img(f, alt, cls='', lazy=True, pos=None, extra=''):
+    w, h = SIZES[f]
+    st = f' style="object-position:{pos}"' if pos else ''
+    c = f' class="{cls}"' if cls else ''
+    load = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    return f'<img src="assets/img/{f}" alt="{e(alt)}" width="{w}" height="{h}"{load} decoding="async"{st}{c}{extra}>'
+
+def wa(msg): return WA + quote(msg)
+HELLO = f'Hello {NAME}, I would like to book a reading.'
+MAIN = 'Book a reading'
+ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+MARK = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#9e1b20"/><g fill="#f6f0e8"><path d="M16 7.5c2.6 3 3.6 6.4 0 12.5-3.6-6.1-2.6-9.5 0-12.5z"/><path d="M8 13.2c3.4.3 6.1 2.4 7.3 7.2-4.7-.6-7.1-3.4-7.3-7.2z"/><path d="M24 13.2c-3.4.3-6.1 2.4-7.3 7.2 4.7-.6 7.1-3.4 7.3-7.2z"/><path d="M9 21.6c2.4 1.6 4.8 2.2 7 2.2s4.6-.6 7-2.2c-1.3 2.4-3.9 3.6-7 3.6s-5.7-1.2-7-3.6z"/></g><circle cx="16" cy="4.9" r="1.3" fill="#e8b46a"/></svg>'
+
+I_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path ' + open(os.path.join(ROOT, 'tools/wa-path.txt')).read().strip() + '/></svg>'
+
+def main_btn(href, label=MAIN, cls='btn btn--primary', arrow=True):
+    return f'<a class="{cls}" href="{e(href)}">{label}{ARROW if arrow else ""}</a>'
+
+# one line each for the eight most-asked services (the homepage tiles)
+TILE = {
+ 'black-magic-removal': 'Removal prayers and protection for you and your home.',
+ 'evil-eye-removal': 'Cleansing when envy and bad wishes weigh on you.',
+ 'bad-luck-removal': 'For a run of bad luck that will not end.',
+ 'love-problem-solution': 'Guidance when love feels stuck or one-sided.',
+ 'get-your-ex-love-back': 'Whether to reach out, and how, without begging.',
+ 'husband-wife-problems': 'For couples who fight more than they talk.',
+ 'psychic-reading': 'Clear answers about love, work and family.',
+ 'spiritual-healing': 'Rest and balance when you feel drained.',
+}
+GROUP_IMG = {'protect': ('shiva-dark.jpg', 'Shiva with many arms in a beam of light, drawn in black and white', '50% 22%'),
+             'love': ('rings-apart.jpg', 'Two wedding rings on a table, a couple turned away behind them', '50% 60%'),
+             'read': ('palm-chart.jpg', 'An old palmistry chart of a hand with its lines and mounts named', '50% 40%'),
+             'life': ('business-loss.jpg', 'A man in a suit holding his head under a falling red chart', '50% 55%')}
+
+# ---------- shell ----------
+def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
+    lds = '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    og_url = f'{SITE}/assets/{og}' if og == 'share.jpg' else f'{SITE}/assets/img/{og}'
+    canon = f'<link rel="canonical" href="{SITE}{path}">' if CANONICAL else f'<!-- <link rel="canonical" href="{SITE}{path}"> -->'
+    mo = ''
+    if moments:
+        mo = ("<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>\n"
+              '<link rel="modulepreload" href="kit/moments/moments.js"><link rel="modulepreload" href="kit/moments/lib.js">'
+              + ''.join(f'<link rel="modulepreload" href="kit/moments/{m}/moment.js">' for m in moments))
+    return f'''<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+{canon}
+<meta property="og:type" content="website"><meta property="og:site_name" content="Psychic {NAME}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{og_url}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f0e8">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/system.css?v={V}">
+<link rel="stylesheet" href="kit/ui/cards.css?v={V}">
+<link rel="stylesheet" href="kit/motion/motion.css?v={V}">
+<link rel="stylesheet" href="kit/layout/layout.css?v={V}">
+<style>
+:root {{
+  --p-bg: #f6f0e8; --p-surface: #ece2d4; --p-ink: #1c1412; --p-muted: #665e5a;
+  --p-accent: #9e1b20; --p-accent-ink: #f6f0e8; --p-action: #9e1b20; --p-action-ink: #f6f0e8;
+  --p-inv-bg: #1c1412; --p-inv-surface: #29201e; --p-inv-ink: #f6f0e8; --p-inv-muted: #9b948e;
+  --p-inv-accent: #f6f0e8; --p-inv-accent-ink: #1c1412; --p-inv-action: #f6f0e8; --p-inv-action-ink: #1c1412;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.012em;
+  --display-tracking-xl: -0.016em;
+  --ly-scale: 1.12;
+}}
+</style>
+<link rel="stylesheet" href="assets/page.css?v={V}">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+{mo}
+{lds}
+</head>
+<body>
+<!-- type: service. deal: hero split, nav-mega, close-type, footer-columns, rhythm dark-band, buttons arrow,
+     mark: the client's lotus. moments: word-highlight (#about) on the home page. -->
+{nav()}
+<main id="top">'''
+
+def nav():
+    cols = ''.join(f'<div class="menu-col span-3"><p class="t-label">{e(g)}</p>'
+                   + ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k) + '</div>'
+                   for k, g in GROUPS)
+    return f'''<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="index.html">{MARK}{NAME}</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="index.html#services">Services {CHEV}</a>
+        <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="tel:{TEL}">{PHONE}</a>
+      {main_btn(wa(HELLO), arrow=False)}
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>'''
+
+def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
+    line = line or f'Message him on WhatsApp or call {PHONE}. He replies to arrange a time that suits you.'
+    pop = ''.join(f'<li><a href="{s["slug"]}.html">{e(s["short"])}</a></li>' for s in POPULAR[:5])
+    return f'''</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">{h2}</h2>
+        <p class="t-lead">{e(line)}</p>
+      </div>
+      {main_btn(wa(msg), cls='btn btn--primary btn--xl btn--wide')}
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html">{MARK}{NAME}</a>
+          <p class="footer__lede">Psychic, astrologer and spiritual healer in Brooklyn, New York.</p>
+        </div>
+        <div class="span-3 start-6 footer__col"><h3>Most asked</h3><ul>{pop}</ul></div>
+        <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li><li><span>{AREA}</span></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; <span data-year>2026</span> {NAME}. For spiritual guidance only: results vary and nothing is guaranteed. Not a substitute for medical, legal or financial advice. In a crisis in the USA, call or text 988.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="{e(wa(msg))}">{MAIN}</a>
+  <a class="btn btn--secondary" href="tel:{TEL}">Call</a>
+</nav>
+<a class="wa-fab" href="{e(wa(msg))}" aria-label="Message {NAME} on WhatsApp">{I_WA}</a>
+<script type="module" src="kit/system.js?v={V}"></script>
+<script type="module" src="kit/motion/motion.js?v={V}"></script>
+<script type="module" src="kit/layout/layout.js?v={V}"></script>
+<script>document.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear())</script>
+</body>
+</html>
+'''
+
+def hero(h1, lead, picture, notice, msg=HELLO, second=None, float_card=True):
+    second = second or f'<a class="btn btn--secondary" href="tel:{TEL}">Call {PHONE}</a>'
+    fc = (f'<div class="ly-float"><div class="ly-float__row"><span class="ly-live">On WhatsApp</span><span>Worldwide</span></div>'
+          f'<div class="ly-float__title">Readings by video call, phone or in person</div></div>') if float_card else ''
+    return f'''
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text grid hero__grid">
+    <div class="hero__text span-5">
+      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{e(notice)}</p>
+      <h1 id="hero-h">{h1}</h1>
+      <p class="hero__lead">{lead}</p>
+      <div class="btn-row">{main_btn(wa(msg))}{second}</div>
+    </div>
+    <div class="hero__media span-6 start-7">{picture}{fc}</div>
+  </div></div>
+</section>'''
+
+def faq_ld(qs): return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qs]}
+def faq_cols(qs):
+    half = (len(qs) + 1) // 2
+    col = lambda part: '<div class="faq">' + ''.join(f'<div class="faq__item"><h3>{e(q)}</h3><p>{e(a)}</p></div>' for q, a in part) + '</div>'
+    return f'<div class="grid grid--top"><div class="span-6">{col(qs[:half])}</div><div class="span-6 start-7">{col(qs[half:])}</div></div>'
+
+def tile(s, line=None):
+    line = line if line is not None else TILE.get(s['slug'], '')
+    return (f'<a class="tile tile--portrait span-3" href="{s["slug"]}.html">'
+            f'<div class="tile__media">{img(s["img"], "", pos=s.get("img_pos"))}</div>'
+            f'<div class="tile__head"><h3>{e(s["short"])}</h3></div>' + (f'<p>{e(line)}</p>' if line else '') + '</a>')
+
+BIZ = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": f"Psychic {NAME}", "alternateName": NAME,
+       "url": SITE + "/", "image": SITE + "/assets/share.jpg", "telephone": PHONE.replace(' ', '-'), "email": EMAIL,
+       "address": {"@type": "PostalAddress", "addressLocality": "Brooklyn", "addressRegion": "NY", "addressCountry": "US"},
+       "areaServed": "Worldwide"}
+
+# ---------- home ----------
+def home():
+    title = f'{NAME}: psychic and spiritual healer in Brooklyn, New York'
+    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Brooklyn.'
+    tiles1 = ''.join(tile(s) for s in POPULAR[:4]); tiles2 = ''.join(tile(s) for s in POPULAR[4:8])
+    groups = ''.join(
+        f'<div class="svc-group span-3"><div class="tile__media">{img(GROUP_IMG[k][0], GROUP_IMG[k][1], pos=GROUP_IMG[k][2])}</div>'
+        f'<h3>{e(g)}</h3><ul>' + ''.join(f'<li><a href="{s["slug"]}.html">{e(s["name"])}</a></li>' for s in S if s['group'] == k) + '</ul></div>'
+        for k, g in GROUPS)
+    wall = ''.join(f'<a class="pr-item span-2" href="prayers.html#{p["id"]}"><div class="tile__media">{img(p["img"], p["name"], pos=p["pos"])}</div><h3>{e(p["name"])}</h3></a>' for p in PRAYERS)
+    steps = [
+        ('money-stress.jpg', 'A worried man at his kitchen table with bills and a calculator', '1. Tell him what is wrong',
+         f'Send a WhatsApp message or call {PHONE}. A few lines about what is weighing on you is enough to begin.'),
+        ('tarot.jpg', 'Tarot cards laid out on a dark cloth', '2. He reads your situation',
+         'By video call, phone or in person in Brooklyn. He listens first, then tells you what he sees.'),
+        ('puja.jpg', 'Oil lamps, incense and palm-leaf scriptures in a stone temple', '3. Prayers and remedies',
+         'Where it helps, he performs prayers for you and gives you steps to follow at home.'),
+    ]
+    ch = ''.join(f'<div class="tile step span-4"><div class="tile__media">{img(f, a)}</div><div class="tile__head"><h3>{e(t)}</h3></div><p>{e(p)}</p></div>' for f, a, t, p in steps)
+    return head(title, desc, '/', ld=[BIZ, {"@context": "https://schema.org", "@type": "WebSite", "name": f"Psychic {NAME}", "url": SITE + "/"}, faq_ld(HOME_FAQ)],
+                moments=('word-highlight',)) + hero(
+        'Psychic and spiritual healer in Brooklyn',
+        f'Psychic readings and healing for love, family, bad luck and black magic. {NAME} listens first and tells you plainly what he sees.',
+        img('golden-reader.jpg', 'A robed figure of gold light reading an open book', lazy=False, extra=' style="--ly-pos: 50% 30%"'),
+        'Readings by WhatsApp video, phone or in person') + f'''
+
+<section class="section g2" id="help" style="--hm: 2" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head"><h2 id="help-h">What people bring to {NAME}. <span class="muted">The eight things he is asked about most.</span></h2></div>
+      <div class="grid tiles">{tiles1}</div>
+    </div>
+    <div class="grid tiles">{tiles2}</div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="how" style="--hm: 2" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="how-h">How a reading works. <span class="muted">From your first message to the remedies you take home.</span></h2></div>
+    <div class="grid">{ch}</div>
+  </div>
+</section>
+
+<section class="section" id="services" style="--hm: 2" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="svc-h">All 28 services. <span class="muted">Choose one to read how he helps.</span></h2></div>
+    <div class="grid grid--top svc-groups">{groups}</div>
+  </div>
+</section>
+
+<section class="section ground-inverse" id="prayers" style="--hm: 2" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="section-head section-head--split">
+      <div><h2 id="pr-h">Prayers performed for you. <span class="muted">For protection, love and peace at home.</span></h2></div>
+      <a class="link" href="prayers.html">Read about each prayer</a>
+    </div>
+    <div class="grid pr-wall">{wall}</div>
+  </div>
+</section>
+
+<section class="section statement" id="about" data-moment="word-highlight" aria-label="About {NAME}">
+  <div class="wrap">
+    <p class="t-label">About {NAME}</p>
+    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
+    <dl class="about-facts">
+      <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+      <div><dt>Where</dt><dd>{AREA}, and online worldwide</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-h">Questions before you call</h2></div>
+    {faq_cols(HOME_FAQ)}
+  </div>
+</section>
+''' + closing()
+
+# ---------- service pages ----------
+def service(s):
+    title = f'{s["name"]} in Brooklyn and online: {NAME}'
+    desc = s['lead'] if len(s['lead']) <= 160 else s['lead'][:157].rsplit(' ', 1)[0] + '…'
+    url = f'/{s["slug"]}.html'
+    group = dict(GROUPS)[s['group']]
+    qs = s['faq'] + [(f'Can I talk to {NAME} from outside New York?', 'Yes. Sessions happen by WhatsApp video or phone wherever you live, or in person in Brooklyn.'),
+                     ('Is everything private?', f'Yes. What you share stays between you and {NAME}.')]
+    msg = f'Hello {NAME}, I need help with {s["name"].lower()}.'
+    rel = [x for x in S if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
+    ld = [{"@context": "https://schema.org", "@type": "Service", "name": s['name'], "description": s['lead'], "url": SITE + url, "areaServed": "Worldwide",
+           "provider": {"@type": "ProfessionalService", "name": f"Psychic {NAME}", "url": SITE + "/", "telephone": PHONE.replace(' ', '-')}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": f"Psychic {NAME}", "item": SITE + "/"},
+              {"@type": "ListItem", "position": 2, "name": s['name'], "item": SITE + url}]},
+          faq_ld(qs)]
+    pimg = s.get('page_img', s['img'])
+    pos = s.get('img_pos') if pimg == s['img'] else None
+    pic = img(pimg, s['name'], lazy=False, extra=f' style="--ly-pos: {pos or "50% 40%"}"')
+    signs = ''.join(f'<li><span class="rows__name">{e(x)}</span></li>' for x in s['signs'])
+    return head(title, desc, url, og=pimg, ld=ld) + hero(e(s['name']), e(s['lead']), pic, group, msg=msg, float_card=False) + f'''
+
+<section class="section" id="help" style="--hm: 2" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="help-h">How {NAME} helps</h2></div>
+    <div class="grid grid--top">
+      <div class="span-6 prose">{''.join(f"<p>{e(p)}</p>" for p in s["body"])}
+        <p class="t-small muted">For spiritual guidance and personal insight. Results vary and nothing is guaranteed.</p></div>
+      <div class="span-6 start-7 signs"><h3>You may need this if</h3><ul class="rows">{signs}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="faq-h">Questions about {e(s["short"].lower())}</h2></div>
+    {faq_cols(qs)}
+  </div>
+</section>
+
+<section class="section" id="related" style="--hm: 2" aria-labelledby="rel-h">
+  <div class="wrap">
+    <div class="section-head section-head--split"><div><h2 id="rel-h">More in {e(group.lower())}</h2></div><a class="link" href="index.html#services">See all 28 services</a></div>
+    <div class="grid tiles">{''.join(tile(x, line='') for x in rel)}</div>
+  </div>
+</section>
+''' + closing(h2=f'Talk to {NAME} about {e(s["short"].lower())}', msg=msg)
+
+# ---------- prayers ----------
+def prayers():
+    blocks = ''.join(f'''
+<section class="section{' ground-inverse' if i % 2 else ''}" id="{p["id"]}" aria-labelledby="{p["id"]}-h">
+  <div class="wrap"><div class="grid grid--top">
+    <div class="span-5 stack-4">
+      <h2 id="{p["id"]}-h">{e(p["name"])}</h2>
+      <p class="t-lead muted">{e(p["for_"])}</p>
+      {''.join(f"<p>{e(x)}</p>" for x in p["text"])}
+      <p><a class="link" href="{e(wa(f'Hello {NAME}, I would like to ask about the {p["name"]}.'))}">Ask about the {e(p["name"])}</a></p>
+    </div>
+    <div class="span-6 start-7 frame frame--photo pr-frame">{img(p["img"], p["name"], cls="frame__img", pos=p["pos"])}</div>
+  </div></div>
+</section>''' for i, p in enumerate(PRAYERS))
+    return head(f'Prayers for protection and peace: {NAME}, Brooklyn', f'Kali Mata, Hanuman, Aghora, Shiva, Rama and Sita prayers and chakra healing, performed by {NAME} for protection, love and peace.', '/prayers.html', og='pray-kali.jpg') + hero(
+        'Prayers for protection, love and peace',
+        f'Traditional prayers performed by {NAME} for you and your family, wherever you live. Kali Mata and Hanuman are the strongest shields against black magic and fear.',
+        img('shiva-dark.jpg', 'Shiva with many arms in a beam of light, drawn in black and white', lazy=False, extra=' style="--ly-pos: 50% 35%"'),
+        'Six prayers, performed for you', msg=f'Hello {NAME}, I would like to ask about a prayer.', float_card=False) + blocks + closing()
+
+def not_found():
+    return head(f'Page not found: {NAME}', 'This page could not be found.', '/404.html', noindex=True) + hero(
+        'This page has moved', 'Choose a service from the menu, or go back to the home page.',
+        img('meditation.jpg', 'A figure of soft light sitting in meditation', lazy=False), 'Page not found', float_card=False,
+        second='<a class="btn btn--secondary" href="index.html">Go to the home page</a>') + closing()
+
+def write(path, s):
+    with open(os.path.join(ROOT, path), 'w') as f: f.write(s)
+
+write('index.html', home())
+for s in S: write(f'{s["slug"]}.html', service(s))
+write('prayers.html', prayers())
+write('404.html', not_found())
+urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html']
+today = datetime.date.today().isoformat()
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+print('built', len(urls), 'pages')
