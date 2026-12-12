@@ -114,3 +114,12 @@
   .mp__h { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
   .mp__all { font-weight: 600; color: var(--p-accent) !important; }
 }
+
+/* phones and tablets: a section is as tall as what it holds, no empty screen below it (client asked) */
+@media (max-width: 1023px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; height: auto !important; }
+  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { grid-template-rows: auto auto; row-gap: 32px; }
+}
+@media (max-width: 639px) { :root { --padt: 56px; --padb: 40px; } }
+/* the action bar only covers the page's end, so only the footer keeps room for it */
+@media (max-width: 1023px) { main > :is(section, .section):not(.hero, .section--hero) { padding-bottom: var(--padb); } }

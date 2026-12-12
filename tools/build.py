@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '9'               # bump to refresh cached css/js
+V = '10'               # bump to refresh cached css/js
 CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
