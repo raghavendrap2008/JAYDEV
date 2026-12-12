@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '13'               # bump to refresh cached css/js
+V = '14'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -73,27 +73,27 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
 <meta property="og:image" content="{og_url}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#f6f0e8">
+<meta name="theme-color" content="#6e0a16">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/system.css?v={V}">
 <link rel="stylesheet" href="kit/ui/cards.css?v={V}">
 <link rel="stylesheet" href="kit/motion/motion.css?v={V}">
 <link rel="stylesheet" href="kit/layout/layout.css?v={V}">
 <style>
 :root {{
-  --p-bg: #f6f0e8; --p-surface: #ece2d4; --p-ink: #1c1412; --p-muted: #665e5a;
-  --p-accent: #9e1b20; --p-accent-ink: #f6f0e8; --p-action: #9e1b20; --p-action-ink: #f6f0e8;
-  --p-inv-bg: #1c1412; --p-inv-surface: #29201e; --p-inv-ink: #f6f0e8; --p-inv-muted: #9b948e;
-  --p-inv-accent: #f6f0e8; --p-inv-accent-ink: #1c1412; --p-inv-action: #f6f0e8; --p-inv-action-ink: #1c1412;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --p-bg: #4a0711; --p-surface: #5f0b18; --p-ink: #fff1e2; --p-muted: #f2c4ad;
+  --p-accent: #ffc94a; --p-accent-ink: #3a0508; --p-action: #ffc94a; --p-action-ink: #3a0508;
+  --p-inv-bg: #f4a118; --p-inv-surface: #f8b739; --p-inv-ink: #3a0508; --p-inv-muted: #6e1b0c;
+  --p-inv-accent: #8a0f1f; --p-inv-accent-ink: #fff1e2; --p-inv-action: #8a0f1f; --p-inv-action-ink: #fff1e2;
+  --font-display: "Playfair Display", Georgia, serif;
   --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.012em;
-  --display-tracking-xl: -0.016em;
+  --display-weight: 600;
+  --display-tracking: -0.015em;
+  --display-tracking-xl: -0.02em;
   --ly-scale: 1.12;
 }}
 </style>
@@ -208,7 +208,7 @@ def hero(h1, lead, picture, notice, msg=HELLO, second=None, float_card=True):
     fc = (f'<div class="ly-float"><div class="ly-float__row"><span class="ly-live">On WhatsApp</span><span>Worldwide</span></div>'
           f'<div class="ly-float__title">Readings by video call, phone or in person</div></div>') if float_card else ''
     return f'''
-<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+<section class="hero hero--split hero--sun" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text grid hero__grid">
     <div class="hero__text span-5">
       <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{e(notice)}</p>
