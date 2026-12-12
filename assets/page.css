@@ -131,3 +131,11 @@
 .steps-list h3 { margin: 4px 0 4px; font-size: 18px; font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
 .steps-list p { margin: 0; color: var(--muted); }
 #session .signs { background: var(--p-bg); }
+/* phones and tablets: the phone number sits in the bar beside the menu button (the kit hides the bar's actions when the page has an action bar) */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: flex !important; margin-left: auto; gap: 0; }
+  .nav:not(.is-open) .nav__actions .btn { display: none !important; }
+  .nav:not(.is-open) .nav__actions > .nav__tel { display: inline-flex !important; align-items: center; min-height: 44px; padding-inline: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 8px; }
+}
+@media (max-width: 359px) { .nav:not(.is-open) .nav__actions > .nav__tel { font-size: 13px; padding-inline: 4px; } }
