@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '8'               # bump to refresh cached css/js
+V = '9'               # bump to refresh cached css/js
 CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -119,6 +119,19 @@ def nav():
             f'<div class="menu-col span-3"><p class="t-label">United States: states</p>{"".join(link(n) for n in usa[:7])}</div>'
             f'<div class="menu-col span-3"><p class="t-label">United States: more states</p>{"".join(link(n) for n in usa[7:13])}<a href="areas.html#states">All 50 states</a></div>'
             f'<div class="menu-col span-3"><p class="t-label">Countries</p>{"".join(f"<a href=\"{COUNTRY_SLUG[c]}.html\">{e(c)}</a>" for c in COUNTRIES[:7])}<a href="areas.html#countries">All countries</a></div>')
+    # phone: one tap opens a list of groups (or countries), a second tap opens its services (or states)
+    acc = lambda title, body: f'<details class="mp"><summary>{e(title)}{CHEV}</summary><div class="mp__list">{body}</div></details>'
+    svc_p = ''.join(acc(g, ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k)) for k, g in GROUPS)
+    cp = {x['place']: x for x in COUNTRY_PAGES}
+    def country(c):
+        x = cp[c]
+        if c == 'United States':
+            return acc(c, '<p class="mp__h">New York area</p>' + ''.join(link(y['place']) for y in L)
+                       + '<p class="mp__h">States</p>' + ''.join(link(n) for n in STATE_ORDER)
+                       + f'<a class="mp__all" href="{x["slug"]}.html">All of the United States</a>')
+        if not x.get('subs'): return f'<a class="mp__solo" href="{x["slug"]}.html">{e(c)}</a>'
+        return acc(c, ''.join(f'<a href="{sl}.html">{e(n)}</a>' for n, sl in x['subs'][1]) + f'<a class="mp__all" href="{x["slug"]}.html">All of {e(x["short"])}</a>')
+    loc_p = ''.join(country(c) for c in COUNTRIES)
     return f'''<header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -126,16 +139,15 @@ def nav():
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item nav__item--m"><a class="nav__link" href="index.html">Home</a></div>
       <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="index.html#help">Popular services</a></div>
       <div class="nav__item">
         <a class="nav__link" href="index.html#services">Services {CHEV}</a>
-        <div class="nav__menu"><div class="wrap grid">{cols}</div></div>
+        <div class="nav__menu"><div class="wrap grid menu-desk">{cols}</div><div class="menu-phone">{svc_p}</div></div>
       </div>
       <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
       <div class="nav__item nav__item--m"><a class="nav__link" href="#contact">Booking</a></div>
       <div class="nav__item">
         <a class="nav__link" href="areas.html">Locations {CHEV}</a>
-        <div class="nav__menu"><div class="wrap grid">{locs}</div></div>
+        <div class="nav__menu"><div class="wrap grid menu-desk">{locs}</div><div class="menu-phone">{loc_p}</div></div>
       </div>
     </nav>
     <div class="nav__actions">
@@ -183,6 +195,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
 </nav>
 <a class="wa-fab" href="{e(wa(msg))}" aria-label="Message {NAME} on WhatsApp">{I_WA}</a>
 <script type="module" src="kit/system.js?v={V}"></script>
+<script type="module" src="assets/nav.js?v={V}"></script>
 <script type="module" src="kit/motion/motion.js?v={V}"></script>
 <script type="module" src="kit/layout/layout.js?v={V}"></script>
 <script>document.querySelectorAll('[data-year]').forEach(n=>n.textContent=new Date().getFullYear())</script>
