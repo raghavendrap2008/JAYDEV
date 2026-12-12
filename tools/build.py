@@ -52,7 +52,7 @@ GROUP_IMG = {'protect': ('shiva-dark.jpg', 'Shiva with many arms in a beam of li
 # ---------- shell ----------
 def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
     lds = '\n'.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
-    og_url = f'{SITE}/assets/{og}' if og == 'share.jpg' else f'{SITE}/assets/img/{og}'
+    og_url = f'{SITE}/assets/share.jpg'  # every page shares the Om logo card
     canon = f'<link rel="canonical" href="{SITE}{path}">' if CANONICAL else f'<!-- <link rel="canonical" href="{SITE}{path}"> -->'
     mo = ''
     if moments:
