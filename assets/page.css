@@ -56,7 +56,6 @@
 }
 
 /* about: the statement, then three plain facts at the foot of the screen */
-#about .wrap { display: flex; flex-direction: column; height: 100%; }
 .about-facts { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
 .about-facts dt { color: var(--muted); font-size: var(--t-small); }
 .about-facts dd { margin: var(--s-2) 0 0; font-size: var(--t-lead); }

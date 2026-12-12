@@ -1,0 +1,1 @@
+Country flags in assets/flags are from flag-icons 7.2.3 (https://github.com/lipis/flag-icons), MIT licence, Copyright (c) 2013 Panayiotis Lipiridis.

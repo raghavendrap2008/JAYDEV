@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '14'               # bump to refresh cached css/js
+V = '15'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -29,6 +29,16 @@ CHEV = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5
 MARK = '<svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15.5" fill="#9e1b20"/><path fill="#d9b25a" d="M18.44 8.34Q18.44 9 18.05 9.4Q17.66 9.8 16.98 9.8Q16.3 9.8 15.72 9.22Q15.14 8.65 15.14 7.96Q15.14 7.28 15.53 6.89Q15.91 6.5 16.59 6.5Q17.27 6.5 17.86 7.09Q18.44 7.68 18.44 8.34ZM17.78 13.23Q15.87 13.23 14.39 12.27Q12.92 11.31 12.92 10.3Q12.92 9.7 13.49 9.39Q14.75 11.1 16.84 11.1Q17.81 11.1 18.66 10.64Q19.52 10.17 19.95 9.24Q20.49 9.29 20.94 9.73Q21.39 10.17 21.39 10.79Q21.39 11.93 20.22 12.58Q19.04 13.23 17.78 13.23ZM20.45 14.44Q22.16 14.44 23.55 16.21Q24.94 17.97 24.94 19.95Q24.94 21.93 23.88 23.24Q22.82 24.55 21.27 24.55Q20.43 24.55 19.87 24.05Q19.31 23.54 19.31 22.57Q20.84 22.57 21.74 21.3Q22.63 20.03 22.63 18.38Q22.63 17.74 22.35 17.24Q22.08 16.73 21.46 16.73Q20.84 16.73 20.4 17.48Q19.97 18.22 19.69 19.09Q19.41 19.97 18.71 20.71Q18.01 21.46 16.96 21.46Q16.48 21.46 16.09 21.29Q16.3 21.97 16.3 22.55Q16.3 23.81 15.42 24.65Q14.55 25.5 13.15 25.5Q11.76 25.5 10.61 24.92Q9.45 24.34 8.71 23.55Q7.96 22.76 7.51 21.97Q7.06 21.19 7.06 20.73Q7.06 19.99 7.92 19.72Q8.62 21.13 9.73 22.11Q10.83 23.09 12.21 23.09Q13.02 23.09 13.58 22.64Q14.13 22.2 14.13 21.39Q14.13 20.94 13.92 20.59Q13.7 20.24 13.51 20.16Q12.87 20.4 12.03 20.4Q11.18 20.4 10.46 19.97Q9.74 19.54 9.74 18.82Q9.74 18.09 10.19 17.75Q10.65 17.41 11.35 17.41Q12.05 17.41 12.65 17.68Q13.78 16.96 13.78 16.09Q13.78 15.6 13.4 15.35Q13.02 15.1 12.38 15.1Q11.74 15.1 10.96 15.38Q10.17 15.66 9.66 16.09Q8.81 15.54 8.81 14.67Q8.81 13.8 9.6 13.35Q10.4 12.9 11.41 12.9Q13.18 12.9 14.46 14.13Q15.74 15.37 15.74 17.12Q15.74 18.42 14.88 19.29Q15.27 19.52 15.76 19.52Q16.26 19.52 16.67 18.99Q17.08 18.47 17.36 17.72Q17.64 16.98 17.97 16.24Q18.3 15.49 18.93 14.97Q19.56 14.44 20.45 14.44Z"/></svg>'
 
 I_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path ' + open(os.path.join(ROOT, 'tools/wa-path.txt')).read().strip() + '/></svg>'
+
+
+_svg = lambda d, fill=False: (f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="{"currentColor" if fill else "none"}" stroke="{"none" if fill else "currentColor"}" '
+                              f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>')
+I_TEL = _svg('<path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>', True)
+I_LEFT = _svg('<path d="M15 5l-7 7 7 7"/>')
+I_RIGHT = _svg('<path d="M9 5l7 7-7 7"/>')
+I_GLOBE = _svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>')
+I_LOCK = _svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')
+I_LAMP = _svg('<path d="M12 3c1.5 2 2.5 3.4 2.5 5a2.5 2.5 0 0 1-5 0c0-1.6 1-3 2.5-5zM4 14h16l-2 4H6zM9 18v3h6v-3"/>')
 
 def main_btn(href, label=MAIN, cls='btn btn--primary', arrow=True):
     return f'<a class="{cls}" href="{e(href)}">{label}{ARROW if arrow else ""}</a>'
@@ -78,7 +88,7 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Yatra+One&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/system.css?v={V}">
 <link rel="stylesheet" href="kit/ui/cards.css?v={V}">
 <link rel="stylesheet" href="kit/motion/motion.css?v={V}">
@@ -98,6 +108,7 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
 }}
 </style>
 <link rel="stylesheet" href="assets/page.css?v={V}">
+<link rel="stylesheet" href="assets/sai.css?v={V}">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {mo}
 {lds}
@@ -105,6 +116,10 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
 <body>
 <!-- type: service. deal: hero split, nav-mega, close-type, footer-columns, rhythm dark-band, buttons arrow,
      mark: the client's lotus. moments: word-highlight (#about) on the home page. -->
+<div class="sai-top"><div class="wrap sai-top__in">
+  <a href="tel:{TEL}">{I_TEL}<span>{PHONE}</span></a>
+  <a href="{e(wa(HELLO))}">{I_WA}<span>WhatsApp {PHONE}</span></a>
+</div></div>
 {nav()}
 <main id="top">'''
 
@@ -194,6 +209,8 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
   <a class="btn btn--secondary" href="tel:{TEL}">Call</a>
 </nav>
 <a class="wa-fab" href="{e(wa(msg))}" aria-label="Message {NAME} on WhatsApp">{I_WA}</a>
+<a class="call-fab" href="tel:{TEL}" aria-label="Call {NAME}">{I_TEL}</a>
+<script type="module" src="assets/sai.js?v={V}"></script>
 <script type="module" src="kit/system.js?v={V}"></script>
 <script type="module" src="assets/nav.js?v={V}"></script>
 <script type="module" src="kit/motion/motion.js?v={V}"></script>
@@ -237,86 +254,6 @@ BIZ = {"@context": "https://schema.org", "@type": "ProfessionalService", "name":
        "url": SITE + "/", "image": SITE + "/assets/share.jpg", "telephone": PHONE.replace(' ', '-'), "email": EMAIL,
        "address": {"@type": "PostalAddress", "addressLocality": "Brooklyn", "addressRegion": "NY", "addressCountry": "US"},
        "areaServed": "Worldwide"}
-
-# ---------- home ----------
-def home():
-    title = f'{NAME}: psychic and spiritual healer in Brooklyn, New York'
-    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Brooklyn.'
-    tiles1 = ''.join(tile(s) for s in POPULAR[:4]); tiles2 = ''.join(tile(s) for s in POPULAR[4:8])
-    groups = ''.join(
-        f'<div class="svc-group span-3"><div class="tile__media">{img(GROUP_IMG[k][0], GROUP_IMG[k][1], pos=GROUP_IMG[k][2])}</div>'
-        f'<h3>{e(g)}</h3><ul>' + ''.join(f'<li><a href="{s["slug"]}.html">{e(s["name"])}</a></li>' for s in S if s['group'] == k) + '</ul></div>'
-        for k, g in GROUPS)
-    wall = ''.join(f'<a class="pr-item span-2" href="prayers.html#{p["id"]}"><div class="tile__media">{img(p["img"], p["name"], pos=p["pos"])}</div><h3>{e(p["name"])}</h3></a>' for p in PRAYERS)
-    steps = [
-        ('money-stress.jpg', 'A worried man at his kitchen table with bills and a calculator', '1. Tell him what is wrong',
-         f'Send a WhatsApp message or call {PHONE}. A few lines about what is weighing on you is enough to begin.'),
-        ('tarot.jpg', 'Tarot cards laid out on a dark cloth', '2. He reads your situation',
-         'By video call, phone or in person in Brooklyn. He listens first, then tells you what he sees.'),
-        ('puja.jpg', 'Oil lamps, incense and palm-leaf scriptures in a stone temple', '3. Prayers and remedies',
-         'Where it helps, he performs prayers for you and gives you steps to follow at home.'),
-    ]
-    ch = ''.join(f'<div class="tile step span-4"><div class="tile__media">{img(f, a)}</div><div class="tile__head"><h3>{e(t)}</h3></div><p>{e(p)}</p></div>' for f, a, t, p in steps)
-    return head(title, desc, '/', ld=[BIZ, {"@context": "https://schema.org", "@type": "WebSite", "name": f"Psychic {NAME}", "url": SITE + "/"}, faq_ld(HOME_FAQ)],
-                moments=('word-highlight',)) + hero(
-        'Psychic and <em>spiritual healer</em> in Brooklyn',
-        f'Psychic readings and healing for love, family, bad luck and black magic. {NAME} listens first and tells you plainly what he sees.',
-        img('golden-reader.jpg', 'A robed figure of gold light reading an open book', lazy=False, extra=' style="--ly-pos: 50% 30%"'),
-        'Readings by WhatsApp video, phone or in person') + f'''
-
-<section class="section g2" id="help" style="--hm: 2" aria-labelledby="help-h">
-  <div class="wrap">
-    <div class="group">
-      <div class="section-head"><h2 id="help-h">What people bring to {NAME}. <span class="muted">The eight things he is asked about most.</span></h2></div>
-      <div class="grid tiles">{tiles1}</div>
-    </div>
-    <div class="grid tiles">{tiles2}</div>
-  </div>
-</section>
-
-<section class="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
-  <div class="wrap">
-    <h2 id="about-h" class="about-h">About {NAME}</h2>
-    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
-    <dl class="about-facts">
-      <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-      <div><dt>Where</dt><dd>{AREA}, and online worldwide</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section ground-surface" id="how" style="--hm: 2" aria-labelledby="how-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="how-h">How a reading works. <span class="muted">From your first message to the remedies you take home.</span></h2></div>
-    <div class="grid">{ch}</div>
-  </div>
-</section>
-
-<section class="section" id="services" style="--hm: 2" aria-labelledby="svc-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="svc-h">All 28 services. <span class="muted">Choose one to read how he helps.</span></h2></div>
-    <div class="grid grid--top svc-groups">{groups}</div>
-  </div>
-</section>
-
-<section class="section ground-inverse" id="prayers" style="--hm: 2" aria-labelledby="pr-h">
-  <div class="wrap">
-    <div class="section-head section-head--split">
-      <div><h2 id="pr-h">Prayers performed for you. <span class="muted">For protection, love and peace at home.</span></h2></div>
-      <a class="link" href="prayers.html">Read about each prayer</a>
-    </div>
-    <div class="grid pr-wall">{wall}</div>
-  </div>
-</section>
-
-<section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
-  <div class="wrap">
-    <div class="section-head"><h2 id="faq-h">Questions before you call</h2></div>
-    {faq_cols(HOME_FAQ)}
-  </div>
-</section>
-''' + closing()
 
 # ---------- service pages ----------
 def service(s):
@@ -371,7 +308,7 @@ def service(s):
 
 <section class="section" id="related" style="--hm: 2" aria-labelledby="rel-h">
   <div class="wrap">
-    <div class="section-head section-head--split"><div><h2 id="rel-h">More in {e(group.lower())}</h2></div><a class="link" href="index.html#services">See all 28 services</a></div>
+    <div class="section-head section-head--split"><div><h2 id="rel-h">More in {e(group.lower())}</h2></div><a class="link" href="index.html#services">See all services</a></div>
     <div class="grid tiles">{''.join(tile(x, line='') for x in rel)}</div>
   </div>
 </section>
@@ -459,7 +396,7 @@ def location(x):
 
 ''' + subs + f'''<section class="section" id="related" aria-labelledby="rel-h">
   <div class="wrap">
-    <div class="section-head section-head--split"><div><h2 id="rel-h">Most asked in {e(short)}</h2></div><a class="link" href="index.html#services">See all 28 services</a></div>
+    <div class="section-head section-head--split"><div><h2 id="rel-h">Most asked in {e(short)}</h2></div><a class="link" href="index.html#services">See all services</a></div>
     <div class="grid tiles">{''.join(tile(s, line='') for s in POPULAR[:4])}</div>
   </div>
 </section>
@@ -509,7 +446,8 @@ def areas():
 def write(path, s):
     with open(os.path.join(ROOT, path), 'w') as f: f.write(s)
 
-write('index.html', home())
+from home_v2 import home_v2
+write('index.html', home_v2(globals()))
 for s in S: write(f'{s["slug"]}.html', service(s))
 write('prayers.html', prayers())
 write('404.html', not_found())
@@ -520,3 +458,19 @@ today = datetime.date.today().isoformat()
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
 print('built', len(urls), 'pages')
+
+# sai.css = sai.src.css with its SVG patterns (the Om from the logo, the scalloped ring, the waves) filled in
+def sai_css():
+    import math, re as _re
+    from urllib.parse import quote as _q
+    om = _re.search(r'<path fill="#d9b25a" d="([^"]+)"', MARK).group(1)
+    pat = (f'<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84"><g fill="#ffc94a" fill-opacity=".07">'
+           f'<path transform="translate(10 10) scale(.8)" d="{om}"/><path transform="translate(52 52) scale(.8)" d="{om}"/></g></svg>')
+    bumps = ''.join(f'<circle cx="{50 + 46 * math.cos(2 * math.pi * i / 18):.2f}" cy="{50 + 46 * math.sin(2 * math.pi * i / 18):.2f}" r="8.2"/>' for i in range(18))
+    sc = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#6e0a16">{bumps}<circle cx="50" cy="50" r="46"/></g></svg>'
+    wt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#3a0509" d="M0 0h1440v34c-180 38-360 46-540 20S540 4 360 18 120 70 0 56z"/></svg>'
+    wb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#3a0509" d="M0 80h1440V40c-200-36-420-30-620 0S360 76 180 58 40 30 0 36z"/></svg>'
+    u = lambda x: 'url("data:image/svg+xml,' + _q(x) + '")'
+    src = open(os.path.join(ROOT, 'assets/sai.src.css')).read()
+    write('assets/sai.css', src.replace('/*SVGVARS*/', f'--om: {u(pat)}; --scallop: {u(sc)}; --wave-top: {u(wt)}; --wave-bot: {u(wb)};'))
+sai_css()
