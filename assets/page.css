@@ -123,3 +123,11 @@
 @media (max-width: 639px) { :root { --padt: 56px; --padb: 40px; } }
 /* the action bar only covers the page's end, so only the footer keeps room for it */
 @media (max-width: 1023px) { main > :is(section, .section):not(.hero, .section--hero) { padding-bottom: var(--padb); } }
+
+/* service pages: the four steps of a session */
+.steps-list { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 20px; }
+.steps-list li { counter-increment: st; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+.steps-list li::before { content: counter(st); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--p-accent); color: var(--p-accent-ink); font-weight: 600; }
+.steps-list h3 { margin: 4px 0 4px; font-size: 18px; font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
+.steps-list p { margin: 0; color: var(--muted); }
+#session .signs { background: var(--p-bg); }

@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '10'               # bump to refresh cached css/js
+V = '11'               # bump to refresh cached css/js
 CANONICAL = False     # shortcut: turn on once psychicmastersai.com points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -323,7 +323,8 @@ def service(s):
     desc = s['lead'] if len(s['lead']) <= 160 else s['lead'][:157].rsplit(' ', 1)[0] + '…'
     url = f'/{s["slug"]}.html'
     group = dict(GROUPS)[s['group']]
-    qs = s['faq'] + [(f'Can I talk to {NAME} from outside New York?', 'Yes. Sessions happen by WhatsApp video or phone wherever you live, or in person in Brooklyn.'),
+    mo = MORE[s['slug']]
+    qs = s['faq'] + mo['faq'] + [(f'Can I talk to {NAME} from outside New York?', 'Yes. Sessions happen by WhatsApp video or phone wherever you live, or in person in Brooklyn.'),
                      ('Is everything private?', f'Yes. What you share stays between you and {NAME}.')]
     msg = f'Hello {NAME}, I need help with {s["name"].lower()}.'
     rel = [x for x in S if x['group'] == s['group'] and x['slug'] != s['slug']][:4]
@@ -343,9 +344,19 @@ def service(s):
   <div class="wrap">
     <div class="section-head"><h2 id="help-h">How {NAME} helps</h2></div>
     <div class="grid grid--top">
-      <div class="span-6 prose">{''.join(f"<p>{e(p)}</p>" for p in s["body"])}
+      <div class="span-6 prose">{''.join(f"<p>{e(p)}</p>" for p in s["body"] + mo["more"])}
         <p class="t-small muted">For spiritual guidance and personal insight. Results vary and nothing is guaranteed.</p></div>
       <div class="span-6 start-7 signs"><h3>You may need this if</h3><ul class="rows">{signs}</ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section ground-surface" id="session" aria-labelledby="session-h">
+  <div class="wrap">
+    <div class="section-head"><h2 id="session-h">Your session for {e(s["short"].lower())}</h2></div>
+    <div class="grid grid--top">
+      <ol class="span-6 steps-list"><li><h3>Tell him what is happening</h3><p>Send a WhatsApp message or call. A few lines about your situation are enough to start.</p></li><li><h3>Your reading</h3><p>He listens, reads your situation, and your chart or palm where it helps, and tells you plainly what he sees.</p></li><li><h3>Remedies explained first</h3><p>If a remedy or prayer can help, he explains what it is and why before anything begins. You decide.</p></li><li><h3>Follow-up</h3><p>You can message him afterwards with questions or to tell him how things are going.</p></li></ol>
+      <div class="span-6 start-7 signs"><h3>What he may suggest</h3><ul class="rows">{''.join(f'<li><span class="rows__name">{e(x)}</span></li>' for x in mo["remedies"])}</ul></div>
     </div>
   </div>
 </section>
@@ -392,6 +403,7 @@ def not_found():
         second='<a class="btn btn--secondary" href="index.html">Go to the home page</a>') + closing()
 
 # ---------- areas ----------
+from service_more import M as MORE
 from locations import L, COUNTRIES, STATES, STATE_ORDER, COUNTRY_PAGES, SUB_PAGES, COUNTRY_SLUG
 def area_tile(x):
     return (f'<a class="tile tile--portrait span-3" href="{x["slug"]}.html">'
