@@ -273,6 +273,18 @@ def home():
   </div>
 </section>
 
+<section class="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
+  <div class="wrap">
+    <h2 id="about-h" class="about-h">About {NAME}</h2>
+    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
+    <dl class="about-facts">
+      <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+      <div><dt>Where</dt><dd>{AREA}, and online worldwide</dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="section ground-surface" id="how" style="--hm: 2" aria-labelledby="how-h">
   <div class="wrap">
     <div class="section-head"><h2 id="how-h">How a reading works. <span class="muted">From your first message to the remedies you take home.</span></h2></div>
@@ -294,18 +306,6 @@ def home():
       <a class="link" href="prayers.html">Read about each prayer</a>
     </div>
     <div class="grid pr-wall">{wall}</div>
-  </div>
-</section>
-
-<section class="section statement" id="about" data-moment="word-highlight" aria-labelledby="about-h">
-  <div class="wrap">
-    <h2 id="about-h" class="about-h">About {NAME}</h2>
-    <p class="mo-wh__text">{NAME} is a psychic, astrologer and healer in Brooklyn. People come to him when ordinary advice has not helped. He listens first, reads what is really going on, and tells you <strong>the truth</strong>, even when it is not what you hoped to hear.</p>
-    <dl class="about-facts">
-      <div><dt>Call or WhatsApp</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
-      <div><dt>Where</dt><dd>{AREA}, and online worldwide</dd></div>
-    </dl>
   </div>
 </section>
 
