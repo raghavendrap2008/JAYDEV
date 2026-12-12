@@ -29,3 +29,19 @@ document.querySelectorAll('[data-wa-form]').forEach(form => form.addEventListene
     .filter(x => x !== '' && x !== false && x !== undefined).join('\n');
   window.open(form.dataset.waForm + encodeURIComponent(text), '_blank', 'noopener');
 }));
+
+// Sections slide and fade in as they come into view, once each, the cards in a row one after another.
+const REVEAL = '.sai-head, .sai-about__text, .sai-about__art, .sai-poster, .sai-ask__text, .sai-form, .sai-strip__box, .sai-strip .sai-btn, .sai-why, .sai-svc, .sai-banner, .sai-wacard, .sai-pills__g, .sai-specs > div, .sai-wall .pr-item, .sai-issue, .sai-faq details, .sai-world h2, .sai-flag';
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const items = [...document.querySelectorAll(REVEAL)];
+  items.forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.matches(REVEAL));
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 9) * 90}ms`);
+    if (el.matches('.sai-about__art, .sai-form, .sai-banner')) el.dataset.from = 'right';
+    if (el.matches('.sai-about__text, .sai-ask__text, .sai-wacard')) el.dataset.from = 'left';
+    if (el.matches('.sai-svc, .sai-issue, .sai-flag, .sai-wall .pr-item')) el.dataset.from = 'zoom';
+  });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const t = x.target; t.classList.add('is-shown'); io.unobserve(t); setTimeout(() => t.classList.add('sai-done'), 900 + parseInt(t.style.getPropertyValue('--d') || 0)); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.documentElement.classList.add('sai-anim');
+  items.forEach(el => io.observe(el));
+}

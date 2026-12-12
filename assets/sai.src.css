@@ -313,3 +313,21 @@ main > section[class] > .wrap.sai-issues__row { display: grid; }
 .sai-dots button::after { content: none; }
 .sai-why li { display: block; position: relative; padding-left: 22px; }
 .sai-why li::before { position: absolute; left: 0; top: .55em; translate: none; }
+
+/* scroll-in: only once the script has run, so the page is never blank without it */
+html.sai-anim :is(.sai-head, .sai-about__text, .sai-about__art, .sai-poster, .sai-ask__text, .sai-form, .sai-strip__box, .sai-strip .sai-btn, .sai-why, .sai-svc, .sai-banner, .sai-wacard, .sai-pills__g, .sai-specs > div, .sai-wall .pr-item, .sai-issue, .sai-faq details, .sai-world h2, .sai-flag):not(.is-shown) {
+  opacity: 0; transform: translateY(36px); }
+html.sai-anim [data-from="left"]:not(.is-shown) { transform: translateX(-48px); }
+html.sai-anim [data-from="right"]:not(.is-shown) { transform: translateX(48px); }
+html.sai-anim [data-from="zoom"]:not(.is-shown) { transform: scale(.88); }
+html.sai-anim .is-shown:not(.sai-done) { transition: opacity .8s ease var(--d, 0ms), transform .8s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
+.sai-wacard.is-shown { position: sticky; }
+
+/* the floating buttons pulse, like a ringing phone */
+.call-fab, .wa-fab { isolation: isolate; }
+.call-fab::before, .wa-fab::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgb(31 168 85 / .55); z-index: -1; animation: fab-ring 2s ease-out infinite; }
+.wa-fab::before { animation-delay: 1s; }
+@keyframes fab-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.75); opacity: 0; } }
+.call-fab svg { animation: fab-shake 2s ease-in-out infinite; }
+@keyframes fab-shake { 0%, 60%, 100% { rotate: 0deg; } 65% { rotate: -14deg; } 70% { rotate: 14deg; } 75% { rotate: -10deg; } 80% { rotate: 10deg; } 85% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .call-fab::before, .wa-fab::before, .call-fab svg { animation: none; } }
