@@ -331,3 +331,16 @@ html.sai-anim .is-shown:not(.sai-done) { transition: opacity .8s ease var(--d, 0
 .call-fab svg { animation: fab-shake 2s ease-in-out infinite; }
 @keyframes fab-shake { 0%, 60%, 100% { rotate: 0deg; } 65% { rotate: -14deg; } 70% { rotate: 14deg; } 75% { rotate: -10deg; } 80% { rotate: 10deg; } 85% { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { .call-fab::before, .wa-fab::before, .call-fab svg { animation: none; } }
+
+/* Upgrades over the reference: slow zoom on the banner picture, light sweep on the call pill and cards, turning ring on the round photo */
+.sai-slide.is-on .sai-slide__img img { animation: sai-zoom 7s ease-out both; }
+@keyframes sai-zoom { from { scale: 1.1; } to { scale: 1; } }
+.sai-call, .sai-poster, .sai-svc { position: relative; overflow: hidden; }
+.sai-call::after, .sai-poster::after, .sai-svc::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%) no-repeat; background-size: 250% 100%; background-position: 150% 0; }
+.sai-call::after { animation: sai-sweep 3.6s ease-in-out infinite; }
+.sai-poster:hover::after, .sai-svc:hover::after { transition: background-position .9s ease; background-position: -50% 0; }
+@keyframes sai-sweep { 0%, 55% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+.sai-mandala::before { animation: sai-turn 40s linear infinite; }
+@keyframes sai-turn { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .sai-slide.is-on .sai-slide__img img, .sai-call::after, .sai-mandala::before { animation: none; } }

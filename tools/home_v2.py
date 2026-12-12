@@ -28,11 +28,11 @@ def home_v2(g):
         slide_html += (f'<div class="sai-slide{on}" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(slides)}"{hid}>'
                        f'<div class="sai-slide__panel"><p class="sai-slide__t"><span class="sai-script">{a}</span> {e(t)}</p>'
                        f'<p class="sai-slide__with"><span>with the help of psychic</span></p>'
-                       f'<p class="sai-slide__name">Master <b>Sai</b></p>{call}</div>'
+                       f'<p class="sai-slide__name">Master <b>Example</b></p>{call}</div>'
                        f'<div class="sai-slide__img">{img(f, alt, lazy=(i > 0), pos=pos)}</div></div>')
     dots = ''.join(f'<button type="button" aria-label="Show slide {i + 1}"' + (' aria-current="true"' if i == 0 else '') + '></button>' for i in range(len(slides)))
     hero_html = f'''
-<section class="sai-hero" aria-label="Master Sai" data-slider>
+<section class="sai-hero" aria-label="Master Example" data-slider>
   <div class="wrap">
     <h1 class="sr-only">Psychic and spiritual healer in Brooklyn, New York</h1>
     <div class="sai-slider">{slide_html}
@@ -50,7 +50,7 @@ def home_v2(g):
     ]
     poster_html = ''.join(
         f'<a class="sai-poster" href="{sl}.html"><div class="sai-poster__img">{img(f, alt)}</div><div class="sai-poster__body">'
-        f'<p class="sai-poster__brand">{MARK}<span>Master Sai</span></p><h3>{e(t1)} <span>{e(t2)}</span></h3>'
+        f'<p class="sai-poster__brand">{MARK}<span>Master Example</span></p><h3>{e(t1)} <span>{e(t2)}</span></h3>'
         f'<ul>{"".join(f"<li>{e(x)}</li>" for x in pts)}</ul>'
         f'<p class="sai-poster__tel">{I_TEL}<span>Call or WhatsApp</span><b>{PHONE}</b></p></div></a>'
         for f, alt, t1, t2, pts, sl in posters)
@@ -80,7 +80,7 @@ def home_v2(g):
 <section class="sai-sec sai-om" id="about" aria-labelledby="about-h">
   <div class="wrap sai-about">
     <div class="sai-about__text">
-      <h2 class="sai-title" id="about-h">Know more about Master Sai</h2>{orn}
+      <h2 class="sai-title" id="about-h">Know more about Master Example</h2>{orn}
       <a class="sai-btn" href="tel:{TEL}">{I_TEL} Click here to call</a>
       <p>{NAME} is a psychic, astrologer and spiritual healer in Brooklyn, New York. People come to him when ordinary advice has not helped: love that has gone cold, a family that keeps fighting, money that will not stay, or a heaviness at home nobody can explain.</p>
       <p>He listens first, reads what is really going on, and tells you the truth, even when it is not what you hoped to hear. Where it helps, he performs prayers for you and gives you simple remedies to follow at home.</p>
@@ -90,7 +90,7 @@ def home_v2(g):
   </div>
 </section>
 
-<section class="sai-wave" aria-label="What Master Sai helps with">
+<section class="sai-wave" aria-label="What Master Example helps with">
   <div class="wrap sai-posters">{poster_html}</div>
 </section>
 
@@ -116,7 +116,7 @@ def home_v2(g):
 
 <section class="sai-strip" aria-label="Get in touch">
   <div class="wrap sai-strip__in">
-    <div class="sai-strip__box"><span class="sai-strip__ic" aria-hidden="true">{I_TEL}</span><div><h2>Get in touch with Master Sai</h2><p>Call or message him today for guidance on love, family, work and the problems that matter most.</p></div></div>
+    <div class="sai-strip__box"><span class="sai-strip__ic" aria-hidden="true">{I_TEL}</span><div><h2>Get in touch with Master Example</h2><p>Call or message him today for guidance on love, family, work and the problems that matter most.</p></div></div>
     <a class="sai-btn" href="tel:{TEL}">{I_TEL} Call {PHONE}</a>
   </div>
 </section>
@@ -124,7 +124,7 @@ def home_v2(g):
 <section class="sai-sec sai-om" aria-labelledby="why-h">
   <div class="wrap">
     <div class="sai-why">
-      <h2 id="why-h">Why people choose Master Sai</h2>
+      <h2 id="why-h">Why people choose Master Example</h2>
       <ul>
         <li><b>He listens first.</b> Your session starts with your story, not a script.</li>
         <li><b>He tells you the truth.</b> If he sees no sign of negative work, he will say so.</li>
@@ -148,7 +148,7 @@ def home_v2(g):
     <div class="sai-banner">
       {img('tarot.jpg', 'Tarot cards and a candle on a dark cloth', pos='50% 60%')}
       <div class="sai-banner__body">
-        <p class="sai-poster__brand">{MARK}<span>Master Sai</span></p>
+        <p class="sai-poster__brand">{MARK}<span>Master Example</span></p>
         <h2>Spiritual <span>solutions</span></h2>
         <p class="sai-banner__line">Honest guidance &middot; Prayers performed for you &middot; Simple remedies</p>
         <ul class="sai-banner__icons"><li>Love and relationships</li><li>Family problems</li><li>Negative energy</li><li>Career and business</li></ul>
@@ -161,7 +161,7 @@ def home_v2(g):
 <section class="sai-sec sai-om" aria-labelledby="all-h">
   <div class="wrap sai-allsvc">
     <a class="sai-wacard" href="{hello}">
-      <span class="sai-wacard__name">Master Sai</span>
+      <span class="sai-wacard__name">Master Example</span>
       <span class="sai-wacard__pill">Has guidance for your problem</span>
       <span class="sai-wacard__big">Message him on WhatsApp</span>
       <span class="sai-wacard__ic" aria-hidden="true">{I_WA}</span>
@@ -193,7 +193,7 @@ def home_v2(g):
   </div>
 </section>
 
-<section class="sai-issues" aria-label="Problems Master Sai helps with">
+<section class="sai-issues" aria-label="Problems Master Example helps with">
   <div class="wrap sai-issues__row">{issue_html}</div>
 </section>
 

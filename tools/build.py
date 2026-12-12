@@ -1,4 +1,4 @@
-# Builds every page of the Master Sai site from tools/content.py.  Run: python3 tools/build.py
+# Builds every page of the Master Example site from tools/content.py.  Run: python3 tools/build.py
 # Design system: the taste kit in /kit (system.css, motion, layout, moments), page CSS in assets/page.css.
 # deal: hero split, nav-mega, close-type, footer-columns, buttons arrow, rhythm dark-band (prayers),
 #       palette: the client's ivory and deep red, type instrument-serif, moments photo-chapters + word-highlight
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '15'               # bump to refresh cached css/js
+V = '16'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -355,7 +355,7 @@ def location(x):
     desc = f'Psychic readings, healing and protection for people in {short}, {how}, with {NAME}.'
     url = f'/{x["slug"]}.html'
     qs = x['faq'] + [('Is everything private?', f'Yes. What you share stays between you and {NAME}.'),
-                     ('Are results guaranteed?', 'No. Master Sai gives guidance and spiritual remedies, and results vary from person to person.')]
+                     ('Are results guaranteed?', 'No. Master Example gives guidance and spiritual remedies, and results vary from person to person.')]
     msg = f'Hello {NAME}, I am in {short} and would like to book a reading.'
     ld = [{**BIZ, "areaServed": {"@type": x['kind'], "name": f'{place}, {x["region"]}' if place != x['region'] else place}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [

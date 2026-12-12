@@ -25,7 +25,7 @@ if (slider) {
 document.querySelectorAll('[data-wa-form]').forEach(form => form.addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(form), v = k => (f.get(k) || '').toString().trim();
-  const text = [`Hello Master Sai, my name is ${v('name')}.`, v('place') && `I live in ${v('place')}.`, v('phone') && `My number is ${v('phone')}.`, '', v('msg')]
+  const text = [`Hello Master Example, my name is ${v('name')}.`, v('place') && `I live in ${v('place')}.`, v('phone') && `My number is ${v('phone')}.`, '', v('msg')]
     .filter(x => x !== '' && x !== false && x !== undefined).join('\n');
   window.open(form.dataset.waForm + encodeURIComponent(text), '_blank', 'noopener');
 }));
@@ -41,7 +41,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     if (el.matches('.sai-about__text, .sai-ask__text, .sai-wacard')) el.dataset.from = 'left';
     if (el.matches('.sai-svc, .sai-issue, .sai-flag, .sai-wall .pr-item')) el.dataset.from = 'zoom';
   });
-  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const t = x.target; t.classList.add('is-shown'); io.unobserve(t); setTimeout(() => t.classList.add('sai-done'), 900 + parseInt(t.style.getPropertyValue('--d') || 0)); } }), { rootMargin: '0px 0px -8% 0px' });
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { const t = x.target; t.classList.add('is-shown'); io.unobserve(t); setTimeout(() => t.classList.add('sai-done'), 900 + parseInt(t.style.getPropertyValue('--d') || 0)); } }), { rootMargin: '0px' });
   document.documentElement.classList.add('sai-anim');
   items.forEach(el => io.observe(el));
 }
