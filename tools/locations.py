@@ -137,6 +137,57 @@ for i, (n, c, z) in enumerate(_STATES):
                        body=[_OPEN[i % 3].format(s=short, c=c), _MID[i % 3] + f' {short} is ' + _ZONE[z]],
                        faq=[(f'Can I have a reading from {short}?', f'Yes. WhatsApp video and phone readings work anywhere in {short}. You can also meet him in person in Brooklyn.'),
                             (f'What time are readings in {short}?', f'{short} is ' + _ZONE[z])]))
+
+# Own words for the most-populated states (Google treats one-template pages as near-copies). Only general,
+# public facts about each place; nothing about clients that we cannot back up.
+_LOCAL = {
+ 'California': (['California is a long way from Brooklyn, but a WhatsApp video call makes the distance disappear. People from the Bay Area, Fremont and San Jose, Los Angeles and Artesia, Sacramento and Fresno book readings in their own time zone, often in the evening after work.',
+                 'California brings together families from India, Mexico, the Philippines, Vietnam and the Caribbean, and many of them grew up with prayers, nazar and astrology at home. Master Sai speaks to that background with respect, and explains every remedy in plain English.'],
+                [('Is a reading from California booked in Pacific time?', 'Yes. Tell Master Sai your local time and he arranges the call to suit you.'),
+                 ('Can families in California book together?', 'Yes. Several family members can join the same video call from different cities.')]),
+ 'Texas': (['Texas is home to some of the largest Indian, Pakistani and Latino communities in the country, from Houston\'s Mahatma Gandhi District to Irving, Frisco, Sugar Land and San Antonio. Many families there keep the traditions of prayer, protection and astrology they grew up with.',
+            'People in Texas usually talk to Master Sai by WhatsApp video in the evening, one hour behind New York. The questions are the familiar ones: marriage and family pressure, business worries, and protection when life suddenly turns against you.'],
+           [('Is Texas in a different time zone from New York?', 'Most of Texas is one hour behind New York, and the far west near El Paso is two hours behind. Readings are booked in your local time.'),
+            ('Can a business in Texas get a cleansing?', 'Yes. Prayers and cleansing for a shop or office can be done in your name, with guidance by video.')]),
+ 'Florida': (['Florida has large Caribbean, Latin American and South Asian communities, from Miami and Lauderhill to Orlando, Tampa and Jacksonville. Obeah, mal de ojo and nazar are words many families there already know.',
+              'Florida is on New York time, so booking is easy, and many people call Master Sai on a lunch break or after work. He listens without judging, tells you what he sees, and explains any prayer or cleansing before it begins.'],
+             [('Does Master Sai understand Caribbean beliefs like obeah?', 'Yes. He treats Caribbean beliefs like obeah with respect, and tells you honestly what he sees in your situation.'),
+              ('Can I book from Miami the same day?', 'Often, yes. Send a WhatsApp message and he will tell you what times are free.')]),
+ 'New York State': (['Outside New York City, people in Buffalo, Rochester, Syracuse, Albany, Schenectady and Yonkers reach Master Sai by WhatsApp video or phone. Schenectady and the Capital Region have a large Guyanese and Caribbean community with deep Hindu traditions.',
+                     'If you would rather meet face to face, Brooklyn is a train or bus ride away from most of the state. Either way, the reading is private, and he tells you plainly what he sees.'],
+                    [('Can I travel to Brooklyn from upstate New York for a reading?', 'Yes. Message him first so he can arrange a time and tell you where to come.'),
+                     ('Do you read for Guyanese and Caribbean families?', 'Yes. Many of the traditions he works with, such as prayers to Hanuman and Kali Mata, are shared by Guyanese and Caribbean Hindu families.')]),
+ 'Pennsylvania': (['From Northeast Philadelphia and Upper Darby to Pittsburgh, Allentown and Harrisburg, people in Pennsylvania talk to Master Sai by WhatsApp video or phone. Pittsburgh is home to one of the oldest Hindu temples in the country, and many families in the state keep those traditions alive.',
+                   'Philadelphia is close enough to Brooklyn for an in-person visit if you prefer. Most people choose a video call instead and talk from home, on New York time.'],
+                  [('Is Brooklyn far from Philadelphia?', 'It is about two hours by train or car, so some people visit in person. Video calls work just as well.'),
+                   ('What do people in Pennsylvania ask about most?', 'Marriage and family pressure, money and work worries, and protection from negative energy are the most common questions.')]),
+ 'Illinois': (['Chicago\'s Devon Avenue has been a centre of Indian and Pakistani life for decades, and suburbs like Naperville, Schaumburg and Aurora have large South Asian communities too. Many families there grew up with astrology, prayers and protection at home.',
+               'Illinois is one hour behind New York. People usually book a WhatsApp video call in the evening and talk from home, privately, about love, marriage, work and the feeling that something is blocking them.'],
+              [('Can I book a reading from Chicago in the evening?', 'Yes. Give your local time when you book; Chicago is one hour behind New York.'),
+               ('Can you help with marriage pressure from family?', 'Yes. Family pressure about marriage is one of the most common reasons people from Illinois reach out.')]),
+ 'Ohio': (['People across Ohio, in Columbus and Dublin, Cleveland, Cincinnati, Dayton and Toledo, talk to Master Sai by WhatsApp video or phone. Central Ohio in particular has a fast-growing Indian and Nepali community.',
+           'Ohio is on New York time, so booking is simple. Many people come with work and visa stress, marriage questions or a long run of bad luck, and leave with a clear reading and simple steps to follow.'],
+          [('Is Ohio on the same time as New York?', 'Yes. Ohio is on Eastern time, so there is no time difference to work out.'),
+           ('Can you help with work stress and visa worries?', 'Yes. He reads the timing and what is blocking you. Legal steps always stay with your lawyer.')]),
+ 'Georgia': (['Metro Atlanta has large Indian, Caribbean and African communities, from Decatur and Duluth to Alpharetta, Marietta and Lawrenceville. Many families keep traditions of prayer, protection and astrology that came with them from home.',
+              'Georgia is on New York time. People usually talk to Master Sai by WhatsApp video, about love and marriage, family disputes, business and the worry that someone has worked against them.'],
+             [('Can I book from Atlanta on New York time?', 'Yes. Georgia and New York share the same time, so booking is easy.'),
+              ('Can a new business in Georgia be protected?', 'Yes. He offers prayers and cleansing for a new shop or office, and good timing for the opening.')]),
+ 'North Carolina': (['North Carolina\'s Research Triangle, around Raleigh, Durham and Cary, and the Charlotte area have grown quickly, with many young Indian families and professionals moving in for work.',
+                     'Far from parents and the family priest, many people there miss having someone to ask about marriage timing, a new job or a new home. Master Sai fills that gap by WhatsApp video, on New York time.'],
+                    [('Can you choose a good date for moving into a new home?', 'Yes. He can suggest an auspicious date and a simple prayer for the move.'),
+                     ('Can you help with a job offer or a move for work?', 'Yes. He reads the timing and what each choice is likely to bring.')]),
+ 'Michigan': (['Metro Detroit has large Indian, Bangladeshi and Arab communities, from Troy, Canton and Novi to Hamtramck and Dearborn. Ann Arbor, Grand Rapids and Lansing add students and young families who often have no one nearby to ask about the questions that matter most.',
+               'Michigan is on New York time. People talk to Master Sai by WhatsApp video or phone about marriage, studies and careers, family arguments and the heavy feeling that something is wrong at home.'],
+              [('Can students in Michigan get a reading?', 'Yes. Many students ask about studies, careers and relationships, and readings fit around classes.'),
+               ('Is Michigan on New York time?', 'Most of Michigan is, so booking is simple.')]),
+}
+for _x in STATES:
+    if _x['place'] in _LOCAL:
+        _paras, _qs = _LOCAL[_x['place']]
+        _x['body'] = _paras
+        _x['faq'] = _qs + _x['faq'][:1]  # their own words already cover the time difference
+
 # every state, most people first; New Jersey points at its own page above
 STATE_ORDER = [x['place'] for x in STATES]
 STATE_ORDER.insert(STATE_ORDER.index('Virginia'), 'New Jersey')
