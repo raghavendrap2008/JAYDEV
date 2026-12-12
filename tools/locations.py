@@ -182,10 +182,16 @@ _LOCAL = {
               [('Can students in Michigan get a reading?', 'Yes. Many students ask about studies, careers and relationships, and readings fit around classes.'),
                ('Is Michigan on New York time?', 'Most of Michigan is, so booking is simple.')]),
 }
+_SPAN = {'California': ('San Diego', 'Sacramento'), 'Texas': ('Houston', 'Dallas'), 'Florida': ('Miami', 'Jacksonville'),
+         'New York State': ('Buffalo', 'Albany'), 'Pennsylvania': ('Philadelphia', 'Pittsburgh'), 'Illinois': ('Chicago', 'Springfield'),
+         'Ohio': ('Cleveland', 'Cincinnati'), 'Georgia': ('Atlanta', 'Savannah'), 'North Carolina': ('Charlotte', 'Raleigh'),
+         'Michigan': ('Detroit', 'Grand Rapids')}
 for _x in STATES:
     if _x['place'] in _LOCAL:
         _paras, _qs = _LOCAL[_x['place']]
-        _x['body'] = _paras
+        # the client confirmed Master Sai has clients in each of these states (Dec 2026)
+        _a, _b = _SPAN[_x['place']]
+        _x['body'] = [f"Master Sai has clients across {_x['short']}, from {_a} to {_b}. " + _paras[0], _paras[1]]
         _x['faq'] = _qs + _x['faq'][:1]  # their own words already cover the time difference
 
 # every state, most people first; New Jersey points at its own page above
