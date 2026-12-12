@@ -11,7 +11,7 @@ from content import *
 
 e = html.escape
 V = '11'               # bump to refresh cached css/js
-CANONICAL = True
+CANONICAL = False     # shortcut: turn on once the domain points at the site
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
 def img(f, alt, cls='', lazy=True, pos=None, extra=''):
