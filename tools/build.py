@@ -514,7 +514,7 @@ write('prayers.html', prayers())
 write('404.html', not_found())
 for x in L + STATES + COUNTRY_PAGES + SUB_PAGES: write(f'{x["slug"]}.html', location(x))
 write('areas.html', areas())
-urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html', '/areas.html'] + [f'/{x["slug"]}.html' for x in L]
+urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html', '/areas.html'] + [f'/{x["slug"]}.html' for x in L + STATES + COUNTRY_PAGES + SUB_PAGES]
 today = datetime.date.today().isoformat()
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

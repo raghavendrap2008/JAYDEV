@@ -133,7 +133,7 @@ for i, (n, c, z) in enumerate(_STATES):
     short = n.replace(' State', '') if n != 'New York State' else n
     pic, alt = _PICS[i % len(_PICS)]
     STATES.append(dict(slug='psychic-in-' + n.lower().replace(' ', '-'), place=short, region=short,
-                       kind='State', short=short, img=pic, alt=alt, areas=c, noindex=True,
+                       kind='State', short=short, img=pic, alt=alt, areas=c, noindex=False,
                        body=[_OPEN[i % 3].format(s=short, c=c), _MID[i % 3] + f' {short} is ' + _ZONE[z]],
                        faq=[(f'Can I have a reading from {short}?', f'Yes. WhatsApp video and phone readings work anywhere in {short}. You can also meet him in person in Brooklyn.'),
                             (f'What time are readings in {short}?', f'{short} is ' + _ZONE[z])]))
@@ -143,7 +143,7 @@ STATE_ORDER.insert(STATE_ORDER.index('Virginia'), 'New Jersey')
 assert len(STATE_ORDER) == 50
 
 # ---------- countries, and the states or provinces of the larger ones ----------
-# shortcut: like the US states, these pages share one template, so they are noindex.
+# Listed on Google at the client's request (Dec 2026), though they share one template.
 _T = {  # time against New York, said once per country (or province)
  'Canada': 'Most of Canada is on New York time or up to three hours behind it, and the Atlantic provinces are an hour ahead.',
  'United Kingdom': 'The UK is five hours ahead of New York for most of the year.',
@@ -257,7 +257,7 @@ def _page(name, region, kind, cities, time, i, subs=None):
     pic, alt = _PICS[i % len(_PICS)]
     where = name if name == region else f'{name}, {region}'
     return dict(slug=_slug(name), place=name, region=region, kind=kind, short=('the ' + name) if name in ('United States', 'United Kingdom', 'United Arab Emirates') else name, img=pic, alt=alt, areas=cities,
-                noindex=True, subs=subs, abroad=True,
+                noindex=False, subs=subs, abroad=True,
                 body=[_OPEN[i % 3].format(s=name, c=cities), _MID[i % 3] + ' ' + time],
                 faq=[(f'Can I have a reading from {name}?', f'Yes. WhatsApp video and phone readings work anywhere in {where}. WhatsApp calls are free over wifi, so distance costs you nothing.'),
                      (f'What time are readings in {name}?', time)])
