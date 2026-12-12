@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '16'               # bump to refresh cached css/js
+V = '17'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -467,7 +467,7 @@ def sai_css():
     pat = (f'<svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84"><g fill="#ffc94a" fill-opacity=".07">'
            f'<path transform="translate(10 10) scale(.8)" d="{om}"/><path transform="translate(52 52) scale(.8)" d="{om}"/></g></svg>')
     bumps = ''.join(f'<circle cx="{50 + 46 * math.cos(2 * math.pi * i / 18):.2f}" cy="{50 + 46 * math.sin(2 * math.pi * i / 18):.2f}" r="8.2"/>' for i in range(18))
-    sc = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#6e0a16">{bumps}<circle cx="50" cy="50" r="46"/></g></svg>'
+    sc = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="#ffc94a">{bumps}<circle cx="50" cy="50" r="46"/></g></svg>'
     wt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#3a0509" d="M0 0h1440v34c-180 38-360 46-540 20S540 4 360 18 120 70 0 56z"/></svg>'
     wb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#3a0509" d="M0 80h1440V40c-200-36-420-30-620 0S360 76 180 58 40 30 0 36z"/></svg>'
     u = lambda x: 'url("data:image/svg+xml,' + _q(x) + '")'
