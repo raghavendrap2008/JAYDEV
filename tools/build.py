@@ -211,10 +211,11 @@ def hero(h1, lead, picture, notice, msg=HELLO, second=None, float_card=True):
 <section class="hero hero--split hero--sun" data-enter aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text grid hero__grid">
     <div class="hero__text span-5">
-      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{e(notice)}</p>
+      <span class="hero__orn" aria-hidden="true"></span><p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{e(notice)}</p>
       <h1 id="hero-h">{h1}</h1>
       <p class="hero__lead">{lead}</p>
       <div class="btn-row">{main_btn(wa(msg))}{second}</div>
+      <ul class="hero__facts"><li>Brooklyn and online</li><li>Clients worldwide</li><li>Private and confidential</li></ul>
     </div>
     <div class="hero__media span-6 start-7">{picture}{fc}</div>
   </div></div>
@@ -258,7 +259,7 @@ def home():
     ch = ''.join(f'<div class="tile step span-4"><div class="tile__media">{img(f, a)}</div><div class="tile__head"><h3>{e(t)}</h3></div><p>{e(p)}</p></div>' for f, a, t, p in steps)
     return head(title, desc, '/', ld=[BIZ, {"@context": "https://schema.org", "@type": "WebSite", "name": f"Psychic {NAME}", "url": SITE + "/"}, faq_ld(HOME_FAQ)],
                 moments=('word-highlight',)) + hero(
-        'Psychic and spiritual healer in Brooklyn',
+        'Psychic and <em>spiritual healer</em> in Brooklyn',
         f'Psychic readings and healing for love, family, bad luck and black magic. {NAME} listens first and tells you plainly what he sees.',
         img('golden-reader.jpg', 'A robed figure of gold light reading an open book', lazy=False, extra=' style="--ly-pos: 50% 30%"'),
         'Readings by WhatsApp video, phone or in person') + f'''
