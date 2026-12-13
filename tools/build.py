@@ -457,6 +457,8 @@ urls = ['/'] + [f'/{s["slug"]}.html' for s in S] + ['/prayers.html', '/areas.htm
 today = datetime.date.today().isoformat()
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+# llms.txt: a plain summary for AI search tools (ChatGPT, Perplexity, Google AI answers)
+write('llms.txt', f'# {NAME}\n\n> Psychic, astrologer and spiritual healer in {AREA}. Readings in person, or by WhatsApp video and phone worldwide.\n\nPhone and WhatsApp: {PHONE}\n\n## Services\n' + ''.join(f'- [{s["name"]}]({SITE}/{s["slug"]}.html)\n' for s in S) + f'\n## More\n- [About]({SITE}/#about)\n- [Prayers]({SITE}/prayers.html)\n- [Locations worldwide]({SITE}/areas.html)\n')
 print('built', len(urls), 'pages')
 
 # sai.css = sai.src.css with its SVG patterns (the Om from the logo, the scalloped ring, the waves) filled in

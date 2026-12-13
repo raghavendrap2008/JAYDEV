@@ -9,8 +9,8 @@ def home_v2(g):
     BIZ, SITE, faq_ld = g['BIZ'], g['SITE'], g['faq_ld']
     I_WA, I_TEL, I_LEFT, I_RIGHT, I_GLOBE, I_LOCK, I_LAMP = g['I_WA'], g['I_TEL'], g['I_LEFT'], g['I_RIGHT'], g['I_GLOBE'], g['I_LOCK'], g['I_LAMP']
 
-    title = f'{NAME}: psychic and spiritual healer in Brooklyn, New York'
-    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} by WhatsApp, phone or in person in Brooklyn.'
+    title = f'Best psychic and astrologer in Brooklyn, NY and worldwide | {NAME}'
+    desc = f'Psychic readings and spiritual healing for love, family, bad luck and black magic. Talk to {NAME} in person in Brooklyn, or by WhatsApp video and phone from anywhere in the world.'
     by = {x['slug']: x for x in S}
     call = (f'<a class="sai-call" href="tel:{TEL}"><span class="sai-call__ic" aria-hidden="true">{I_TEL}</span>'
             f'<span><b>{PHONE}</b><small>Call today</small></span></a>')
