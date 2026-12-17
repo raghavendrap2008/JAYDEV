@@ -55,6 +55,15 @@ html { overflow-x: clip; }
 .sai-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-block: 24px; }
 
 /* 1. banner slider */
+.sai-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: clamp(11px, 1.2vw, 14px); font-weight: 700; margin-bottom: 8px; color: var(--maroon); opacity: .72; }
+.sai-eyebrow--gold { color: var(--gold); opacity: .9; }
+.sai-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-top: 8px; }
+.sai-quote { position: relative; background: rgb(138 15 31 / .22); border: 1px solid rgb(255 201 74 / .3); border-radius: 18px; padding: 30px 24px 24px; }
+.sai-quote::before { content: "\201C"; position: absolute; top: 2px; left: 16px; font: 800 60px/1 "Playfair Display", serif; color: var(--gold); opacity: .5; }
+.sai-quote p { color: var(--cream); font-size: clamp(15px, 1.5vw, 18px); line-height: 1.6; }
+.sai-quote figcaption { margin-top: 14px; color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.sai-quotes__by { margin-top: 20px; text-align: center; color: var(--cream); opacity: .8; font-style: italic; }
+@media (max-width: 820px) { .sai-quotes { grid-template-columns: 1fr; } }
 .sai-hero { background: var(--maroon); padding-block: 16px 8px; }
 .sai-slider { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; min-height: 420px;
   background: radial-gradient(60% 90% at 85% 50%, #ffb03a, transparent 70%), linear-gradient(110deg, #7a0b17 0%, #b5121f 45%, #ff8a1a 100%);

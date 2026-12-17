@@ -143,6 +143,19 @@ def home_v2(g):
   </div>
 </section>
 
+<section class="sai-sec sai-om" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="sai-head"><p class="sai-eyebrow sai-eyebrow--gold">What to expect</p><h2 class="sai-title" id="exp-h">A reading with Jaydev</h2>{orn}
+      <p>In his own words &mdash; what he promises everyone who comes to him.</p></div>
+    <div class="sai-quotes">
+      <figure class="sai-quote"><p>&ldquo;I listen to your whole story first, then tell you honestly what I see &mdash; even when it is not what you hoped to hear.&rdquo;</p><figcaption>Honest from the first call</figcaption></figure>
+      <figure class="sai-quote"><p>&ldquo;What you share stays between you and me. No judgment, ever.&rdquo;</p><figcaption>Completely private</figcaption></figure>
+      <figure class="sai-quote"><p>&ldquo;Where it helps, I perform the prayers for you and give simple remedies to follow at home.&rdquo;</p><figcaption>Real, practical help</figcaption></figure>
+    </div>
+    <p class="sai-quotes__by">&mdash; {e(NAME)}, psychic and spiritual healer in Brooklyn</p>
+  </div>
+</section>
+
 <section class="sai-sec sai-om sai-sec--tight" aria-label="Spiritual solutions">
   <div class="wrap">
     <div class="sai-banner">
