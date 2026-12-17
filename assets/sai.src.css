@@ -7,6 +7,8 @@
   /*SVGVARS*/
 }
 body { background: var(--maroon); }
+/* scroll-reveal entrances park elements at translateX(48px); clip the scroller so they don't add sideways scroll */
+html { overflow-x: clip; }
 .sai-title, .sai-why h2, .sai-strip h2, .sai-world h2, .sai-banner h2, .sai-poster h3, .sai-slide__t, .sai-script, .sai-slide__name, .sai-wacard__name, .sai-wacard__big {
   font-family: "Yatra One", "Playfair Display", serif; font-weight: 400; letter-spacing: 0; }
 
