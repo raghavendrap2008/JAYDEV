@@ -323,7 +323,7 @@ html.sai-anim [data-from="left"]:not(.is-shown) { transform: translateX(-48px); 
 html.sai-anim [data-from="right"]:not(.is-shown) { transform: translateX(48px); }
 html.sai-anim [data-from="zoom"]:not(.is-shown) { transform: scale(.88); }
 html.sai-anim .is-shown:not(.sai-done) { transition: opacity .8s ease var(--d, 0ms), transform .8s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
-.sai-wacard.is-shown { position: sticky; }
+@media (min-width: 1000px) { .sai-wacard.is-shown { position: sticky; } }
 
 /* the floating buttons pulse, like a ringing phone */
 .call-fab, .wa-fab { isolation: isolate; }
