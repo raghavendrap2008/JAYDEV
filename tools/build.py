@@ -1,4 +1,4 @@
-# Builds every page of the Master Example site from tools/content.py.  Run: python3 tools/build.py
+# Builds every page of the Jaydev site from tools/content.py.  Run: python3 tools/build.py
 # Design system: the taste kit in /kit (system.css, motion, layout, moments), page CSS in assets/page.css.
 # deal: hero split, nav-mega, close-type, footer-columns, buttons arrow, rhythm dark-band (prayers),
 #       palette: the client's ivory and deep red, type instrument-serif, moments photo-chapters + word-highlight
@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '17'               # bump to refresh cached css/js
+V = '18'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -198,7 +198,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
         </div>
         <div class="span-3 start-6 footer__col"><h3>Most asked</h3><ul>{pop}</ul></div>
         <div class="span-2 footer__col"><h3>Explore</h3><ul><li><a href="index.html#services">All services</a></li><li><a href="prayers.html">Prayers</a></li><li><a href="areas.html">Locations</a></li><li><a href="index.html#about">About</a></li><li><a href="index.html#faq">Questions</a></li></ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><a href="mailto:{EMAIL}">Email</a></li><li><span>{AREA}</span></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><span>{AREA}</span></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; <span data-year>2026</span> {NAME}. For spiritual guidance only: results vary and nothing is guaranteed. Not a substitute for medical, legal or financial advice. In a crisis in the USA, call or text 988.</span>
@@ -253,7 +253,7 @@ def tile(s, line=None):
             f'<div class="tile__head"><h3>{e(s["short"])}</h3></div>' + (f'<p>{e(line)}</p>' if line else '') + '</a>')
 
 BIZ = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": f"Psychic {NAME}", "alternateName": NAME,
-       "url": SITE + "/", "image": SITE + "/assets/share.jpg", "telephone": PHONE.replace(' ', '-'), "email": EMAIL,
+       "url": SITE + "/", "image": SITE + "/assets/share.jpg", "telephone": PHONE.replace(' ', '-'),
        "address": {"@type": "PostalAddress", "addressLocality": "Brooklyn", "addressRegion": "NY", "addressCountry": "US"},
        "areaServed": "Worldwide"}
 
@@ -357,7 +357,7 @@ def location(x):
     desc = f'Psychic readings, healing and protection for people in {short}, {how}, with {NAME}.'
     url = f'/{x["slug"]}.html'
     qs = x['faq'] + [('Is everything private?', f'Yes. What you share stays between you and {NAME}.'),
-                     ('Are results guaranteed?', 'No. Master Example gives guidance and spiritual remedies, and results vary from person to person.')]
+                     ('Are results guaranteed?', 'No. Jaydev gives guidance and spiritual remedies, and results vary from person to person.')]
     msg = f'Hello {NAME}, I am in {short} and would like to book a reading.'
     ld = [{**BIZ, "areaServed": {"@type": x['kind'], "name": f'{place}, {x["region"]}' if place != x['region'] else place}},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
